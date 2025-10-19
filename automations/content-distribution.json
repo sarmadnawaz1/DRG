@@ -1,0 +1,535 @@
+{
+  "name": "DRG_Marketing_FinalApproved__DistributeContent_v01",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "content-approval",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "content-approval-webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "approval-status-check",
+              "leftValue": "={{ $json.custom_fields.approval_status }}",
+              "rightValue": "approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "media-type-check",
+              "leftValue": "={{ $json.custom_fields.media_type }}",
+              "rightValue": "video_draft",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "validate-approval",
+      "name": "Validate Approval",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "fileId": "={{ $json.custom_fields.file_id }}"
+      },
+      "id": "get-approved-file",
+      "name": "Get Approved File",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [680, 200],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "fileId": "={{ $json.custom_fields.file_id }}"
+      },
+      "id": "get-file-metadata",
+      "name": "Get File Metadata",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [900, 200],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "title": "🏡 {{ $json.custom_fields.property_address }} - Property Tour | DRG Real Estate",
+        "description": "🏡 PROPERTY DETAILS\n📍 Address: {{ $json.custom_fields.property_address }}\n💰 Price: ${{ $json.property_price }}\n🛏️ Bedrooms: {{ $json.property_bedrooms }}\n🛁 Bathrooms: {{ $json.property_bathrooms }}\n📐 Square Feet: {{ $json.property_sqft }}\n🚗 Parking: {{ $json.property_parking }}\n🏠 Year Built: {{ $json.property_year }}\n📋 MLS#: {{ $json.property_mls }}\n\n🌟 KEY FEATURES\n• {{ $json.property_feature_1 }}\n• {{ $json.property_feature_2 }}\n• {{ $json.property_feature_3 }}\n• {{ $json.property_feature_4 }}\n\n📍 LOCATION HIGHLIGHTS\n• {{ $json.location_amenity_1 }}\n• {{ $json.location_amenity_2 }}\n• {{ $json.school_district }}\n• {{ $json.commute_info }}\n\n📞 CONTACT INFORMATION\nMario Desantis | Desantis Realty Group\nColdwell Banker Realty\n📱 (831) 555-0123\n📧 mario@desantisrealtygroup.com\n🌐 www.desantisrealtygroup.com\n\n🔗 LINKS\n• Virtual Tour: {{ $json.virtual_tour_url }}\n• Property Details: {{ $json.property_details_url }}\n• Schedule Showing: {{ $json.showing_url }}\n\n#SantaCruzRealEstate #DesantisRealtyGroup #PropertyTour #SantaCruzCounty #RealEstate #ColdwellBanker",
+        "privacyStatus": "public",
+        "categoryId": "22",
+        "defaultLanguage": "en",
+        "tags": [
+          "Santa Cruz Real Estate",
+          "Desantis Realty Group",
+          "Property Tour",
+          "Santa Cruz County",
+          "Real Estate",
+          "Coldwell Banker"
+        ]
+      },
+      "id": "upload-youtube-main",
+      "name": "Upload YouTube Main",
+      "type": "n8n-nodes-base.youtube",
+      "typeVersion": 1,
+      "position": [1120, 100],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "youtube-credentials",
+          "name": "DRG YouTube API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "title": "{{ $json.custom_fields.property_address }} - Quick Tour | DRG Real Estate",
+        "description": "🏡 {{ $json.custom_fields.property_address }}\n💰 ${{ $json.property_price }}\n🛏️ {{ $json.property_bedrooms }}bd/{{ $json.property_bathrooms }}ba\n📐 {{ $json.property_sqft }} sqft\n\n📞 (831) 555-0123\n📧 mario@desantisrealtygroup.com\n🌐 www.desantisrealtygroup.com\n\n#SantaCruzRealEstate #DesantisRealtyGroup #PropertyTour #SantaCruzCounty #RealEstate #ColdwellBanker",
+        "privacyStatus": "public",
+        "categoryId": "22",
+        "defaultLanguage": "en",
+        "tags": [
+          "Santa Cruz Real Estate",
+          "Desantis Realty Group",
+          "Property Tour",
+          "Santa Cruz County",
+          "Real Estate",
+          "Coldwell Banker"
+        ]
+      },
+      "id": "upload-youtube-shorts",
+      "name": "Upload YouTube Shorts",
+      "type": "n8n-nodes-base.youtube",
+      "typeVersion": 1,
+      "position": [1120, 200],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "youtube-credentials",
+          "name": "DRG YouTube API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "{{ $json.custom_fields.property_address }} - Instagram Post",
+        "caption": "🏡 {{ $json.custom_fields.property_address }} - ${{ $json.property_price }}\n\n{{ $json.property_description }}\n\n📍 {{ $json.property_neighborhood }}\n🛏️ {{ $json.property_bedrooms }} bed | 🛁 {{ $json.property_bathrooms }} bath | 📐 {{ $json.property_sqft }} sqft\n\n{{ $json.instagram_cta }}\n\n#SantaCruzRealEstate #DesantisRealtyGroup #PropertyTour #SantaCruzCounty #RealEstate #ColdwellBanker #SantaCruz #CaliforniaRealEstate",
+        "mediaType": "video",
+        "mediaUrl": "={{ $json.file.webViewLink }}",
+        "scheduledTime": "={{ $now.plus({hours: 2}).toISO() }}"
+      },
+      "id": "queue-instagram-post",
+      "name": "Queue Instagram Post",
+      "type": "n8n-nodes-base.instagram",
+      "typeVersion": 1,
+      "position": [1120, 300],
+      "credentials": {
+        "instagramOAuth2Api": {
+          "id": "instagram-credentials",
+          "name": "DRG Instagram API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "{{ $json.custom_fields.property_address }} - Facebook Post",
+        "message": "🏡 {{ $json.custom_fields.property_address }} - ${{ $json.property_price }}\n\n{{ $json.property_description }}\n\n📍 {{ $json.property_neighborhood }}\n🛏️ {{ $json.property_bedrooms }} bed | 🛁 {{ $json.property_bathrooms }} bath | 📐 {{ $json.property_sqft }} sqft\n\n{{ $json.facebook_cta }}\n\n#SantaCruzRealEstate #DesantisRealtyGroup #PropertyTour #SantaCruzCounty #RealEstate #ColdwellBanker",
+        "mediaType": "video",
+        "mediaUrl": "={{ $json.file.webViewLink }}",
+        "scheduledTime": "={{ $now.plus({hours: 3}).toISO() }}"
+      },
+      "id": "queue-facebook-post",
+      "name": "Queue Facebook Post",
+      "type": "n8n-nodes-base.facebook",
+      "typeVersion": 1,
+      "position": [1120, 400],
+      "credentials": {
+        "facebookOAuth2Api": {
+          "id": "facebook-credentials",
+          "name": "DRG Facebook API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "{{ $json.custom_fields.property_address }} - GMB Post",
+        "summary": "🏡 NEW LISTING ALERT! \n\n{{ $json.custom_fields.property_address }} - ${{ $json.property_price }}\n\n{{ $json.property_description }}\n\n✅ {{ $json.property_feature_1 }}\n✅ {{ $json.property_feature_2 }}\n✅ {{ $json.property_feature_3 }}\n\nReady to see it? Call (831) 555-0123 or visit our website for a virtual tour!\n\n#SantaCruzRealEstate #NewListing #DesantisRealtyGroup",
+        "mediaType": "video",
+        "mediaUrl": "={{ $json.file.webViewLink }}"
+      },
+      "id": "create-gmb-post",
+      "name": "Create GMB Post",
+      "type": "n8n-nodes-base.googleMyBusiness",
+      "typeVersion": 1,
+      "position": [1120, 500],
+      "credentials": {
+        "googleMyBusinessOAuth2Api": {
+          "id": "gmb-credentials",
+          "name": "DRG GMB API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": "={{ $json.custom_fields.file_id }}",
+        "name": "{{ $json.custom_fields.property_address }}_Unbranded_Tour.mp4",
+        "folderId": "mls-bucket-folder-id"
+      },
+      "id": "copy-to-mls",
+      "name": "Copy to MLS",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1120, 600],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "sheetId": "media-tracker-sheet-id",
+        "range": "A:Z",
+        "values": [
+          [
+            "={{ $now.format('YYYY-MM-DD') }}",
+            "={{ $json.custom_fields.property_address }}",
+            "{{ $json.custom_fields.file_id }}",
+            "Published",
+            "={{ $json.youtube_main_url }}",
+            "={{ $json.youtube_shorts_url }}",
+            "={{ $json.instagram_post_url }}",
+            "={{ $json.facebook_post_url }}",
+            "={{ $json.gmb_post_url }}",
+            "={{ $json.mls_file_url }}",
+            "={{ $now.toISO() }}",
+            "Hunter"
+          ]
+        ]
+      },
+      "id": "update-media-tracker",
+      "name": "Update Media Tracker",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1340, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "channel": "media-approvals",
+        "text": "🎉 **Content Successfully Distributed!**\n\n**Property:** {{ $json.custom_fields.property_address }}\n**File:** {{ $json.file.name }}\n**Published by:** Hunter\n**Published at:** {{ $now.format('YYYY-MM-DD HH:mm') }}\n\n**Distribution Channels:**\n✅ YouTube (Main): [Watch Video]({{ $json.youtube_main_url }})\n✅ YouTube (Shorts): [Watch Short]({{ $json.youtube_shorts_url }})\n✅ Instagram: [View Post]({{ $json.instagram_post_url }})\n✅ Facebook: [View Post]({{ $json.facebook_post_url }})\n✅ Google My Business: [View Post]({{ $json.gmb_post_url }})\n✅ MLS Bucket: [View File]({{ $json.mls_file_url }})\n\n**Media Tracker Updated:** ✅\n\n**Next Steps:**\n- Monitor engagement metrics\n- Respond to comments and inquiries\n- Track lead generation\n\nGreat work team! 🚀",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "🎉 *Content Successfully Distributed!*\n\n*Property:* {{ $json.custom_fields.property_address }}\n*File:* {{ $json.file.name }}\n*Published by:* Hunter\n*Published at:* {{ $now.format('YYYY-MM-DD HH:mm') }}"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "✅ *YouTube (Main)*\n<{{ $json.youtube_main_url }}|Watch Video>"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "✅ *YouTube (Shorts)*\n<{{ $json.youtube_shorts_url }}|Watch Short>"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "✅ *Instagram*\n<{{ $json.instagram_post_url }}|View Post>"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "✅ *Facebook*\n<{{ $json.facebook_post_url }}|View Post>"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "✅ *Google My Business*\n<{{ $json.gmb_post_url }}|View Post>"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "✅ *MLS Bucket*\n<{{ $json.mls_file_url }}|View File>"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Media Tracker Updated: ✅ | Next: Monitor engagement metrics and respond to inquiries"
+              }
+            ]
+          }
+        ],
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "distribution-notification",
+      "name": "Distribution Notification",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [1560, 300],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "slack-credentials",
+          "name": "DRG Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": true, \"message\": \"Content distributed successfully across all channels\", \"property_address\": $json.custom_fields.property_address, \"youtube_main_url\": $json.youtube_main_url, \"youtube_shorts_url\": $json.youtube_shorts_url, \"instagram_post_url\": $json.instagram_post_url, \"facebook_post_url\": $json.facebook_post_url, \"gmb_post_url\": $json.gmb_post_url, \"mls_file_url\": $json.mls_file_url } }}"
+      },
+      "id": "success-response",
+      "name": "Success Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1780, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": false, \"message\": \"Content not approved or not a video draft\", \"task_id\": $json.id, \"approval_status\": $json.custom_fields.approval_status, \"media_type\": $json.custom_fields.media_type } }}"
+      },
+      "id": "skip-response",
+      "name": "Skip Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [680, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Approval": {
+      "main": [
+        [
+          {
+            "node": "Get Approved File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skip Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Approved File": {
+      "main": [
+        [
+          {
+            "node": "Get File Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get File Metadata": {
+      "main": [
+        [
+          {
+            "node": "Upload YouTube Main",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload YouTube Shorts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Queue Instagram Post",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Queue Facebook Post",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create GMB Post",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Copy to MLS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload YouTube Main": {
+      "main": [
+        [
+          {
+            "node": "Update Media Tracker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload YouTube Shorts": {
+      "main": [
+        [
+          {
+            "node": "Update Media Tracker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue Instagram Post": {
+      "main": [
+        [
+          {
+            "node": "Update Media Tracker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue Facebook Post": {
+      "main": [
+        [
+          {
+            "node": "Update Media Tracker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create GMB Post": {
+      "main": [
+        [
+          {
+            "node": "Update Media Tracker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copy to MLS": {
+      "main": [
+        [
+          {
+            "node": "Update Media Tracker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Media Tracker": {
+      "main": [
+        [
+          {
+            "node": "Distribution Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Distribution Notification": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2024-01-15T00:00:00.000Z",
+      "updatedAt": "2024-01-15T00:00:00.000Z",
+      "id": "drg-distribution",
+      "name": "DRG Distribution"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-15T00:00:00.000Z",
+  "versionId": "1"
+}

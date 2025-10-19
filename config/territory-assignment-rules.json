@@ -1,0 +1,298 @@
+{
+  "territory_assignment_rules": {
+    "santa_cruz_county": {
+      "zip_codes": [
+        "95060", "95061", "95062", "95063", "95064", "95065", "95066", "95067"
+      ],
+      "price_bands": {
+        "entry_level": {
+          "max_price": 750000,
+          "assigned_agent": "stone@desantisrealtygroup.com",
+          "agent_name": "Stone",
+          "slack_id": "U1234567892"
+        },
+        "mid_range": {
+          "min_price": 750001,
+          "max_price": 1500000,
+          "assigned_agent": "hunter@desantisrealtygroup.com",
+          "agent_name": "Hunter",
+          "slack_id": "U1234567891"
+        },
+        "high_end": {
+          "min_price": 1500001,
+          "assigned_agent": "mario@desantisrealtygroup.com",
+          "agent_name": "Mario Desantis",
+          "slack_id": "U1234567890"
+        }
+      }
+    },
+    "los_gatos_saratoga": {
+      "zip_codes": [
+        "95030", "95031", "95032", "95070", "95071"
+      ],
+      "price_bands": {
+        "mid_range": {
+          "max_price": 2000000,
+          "assigned_agent": "hunter@desantisrealtygroup.com",
+          "agent_name": "Hunter",
+          "slack_id": "U1234567891"
+        },
+        "high_end": {
+          "min_price": 2000001,
+          "assigned_agent": "mario@desantisrealtygroup.com",
+          "agent_name": "Mario Desantis",
+          "slack_id": "U1234567890"
+        }
+      }
+    },
+    "san_jose": {
+      "zip_codes": [
+        "95110", "95111", "95112", "95113", "95116", "95117", "95118", "95119",
+        "95120", "95121", "95122", "95123", "95124", "95125", "95126", "95127",
+        "95128", "95129", "95130", "95131", "95132", "95133", "95134", "95135",
+        "95136", "95138", "95139", "95141", "95148"
+      ],
+      "price_bands": {
+        "entry_level": {
+          "max_price": 1000000,
+          "assigned_agent": "stone@desantisrealtygroup.com",
+          "agent_name": "Stone",
+          "slack_id": "U1234567892"
+        },
+        "mid_range": {
+          "min_price": 1000001,
+          "max_price": 2500000,
+          "assigned_agent": "hunter@desantisrealtygroup.com",
+          "agent_name": "Hunter",
+          "slack_id": "U1234567891"
+        },
+        "high_end": {
+          "min_price": 2500001,
+          "assigned_agent": "mario@desantisrealtygroup.com",
+          "agent_name": "Mario Desantis",
+          "slack_id": "U1234567890"
+        }
+      }
+    }
+  },
+  "lead_sources": {
+    "website": {
+      "priority": 1,
+      "response_time_target": 60,
+      "auto_reply_enabled": true
+    },
+    "meta_lead_ad": {
+      "priority": 1,
+      "response_time_target": 60,
+      "auto_reply_enabled": true
+    },
+    "qr_code": {
+      "priority": 2,
+      "response_time_target": 120,
+      "auto_reply_enabled": true
+    },
+    "referral": {
+      "priority": 1,
+      "response_time_target": 30,
+      "auto_reply_enabled": true
+    },
+    "open_house": {
+      "priority": 2,
+      "response_time_target": 180,
+      "auto_reply_enabled": true
+    },
+    "social_media": {
+      "priority": 3,
+      "response_time_target": 300,
+      "auto_reply_enabled": true
+    }
+  },
+  "property_types": {
+    "single_family": {
+      "default_agent": "mario@desantisrealtygroup.com",
+      "specialization": "luxury_homes"
+    },
+    "condo": {
+      "default_agent": "hunter@desantisrealtygroup.com",
+      "specialization": "first_time_buyers"
+    },
+    "townhouse": {
+      "default_agent": "hunter@desantisrealtygroup.com",
+      "specialization": "family_homes"
+    },
+    "investment": {
+      "default_agent": "stone@desantisrealtygroup.com",
+      "specialization": "investment_properties"
+    },
+    "luxury": {
+      "default_agent": "mario@desantisrealtygroup.com",
+      "specialization": "luxury_homes"
+    }
+  },
+  "timeline_priorities": {
+    "immediate": {
+      "description": "Looking to buy/sell within 30 days",
+      "priority": 1,
+      "response_time_target": 30,
+      "escalation_time": 300
+    },
+    "short_term": {
+      "description": "Looking to buy/sell within 90 days",
+      "priority": 2,
+      "response_time_target": 60,
+      "escalation_time": 600
+    },
+    "medium_term": {
+      "description": "Looking to buy/sell within 6 months",
+      "priority": 3,
+      "response_time_target": 120,
+      "escalation_time": 900
+    },
+    "long_term": {
+      "description": "Looking to buy/sell within 1 year",
+      "priority": 4,
+      "response_time_target": 300,
+      "escalation_time": 1800
+    },
+    "exploring": {
+      "description": "Just exploring options",
+      "priority": 5,
+      "response_time_target": 600,
+      "escalation_time": 3600
+    }
+  },
+  "escalation_rules": {
+    "no_response_5_minutes": {
+      "action": "create_urgent_task",
+      "assignee": "stone@desantisrealtygroup.com",
+      "message": "Lead not contacted within 5 minutes - urgent follow-up required"
+    },
+    "no_response_15_minutes": {
+      "action": "escalate_to_manager",
+      "assignee": "hunter@desantisrealtygroup.com",
+      "message": "Lead not contacted within 15 minutes - manager escalation"
+    },
+    "no_response_30_minutes": {
+      "action": "escalate_to_owner",
+      "assignee": "mario@desantisrealtygroup.com",
+      "message": "Lead not contacted within 30 minutes - owner escalation"
+    }
+  },
+  "auto_reply_templates": {
+    "email": {
+      "subject": "Thank you for your interest in Santa Cruz Real Estate!",
+      "template": "lead-auto-reply-email.html"
+    },
+    "sms": {
+      "template": "lead-auto-reply-sms.txt"
+    }
+  },
+  "follow_up_sequences": {
+    "immediate": {
+      "sequence": [
+        {
+          "delay_minutes": 5,
+          "action": "create_call_task",
+          "priority": "high"
+        },
+        {
+          "delay_minutes": 30,
+          "action": "send_follow_up_email",
+          "template": "follow-up-30-min.html"
+        },
+        {
+          "delay_hours": 24,
+          "action": "send_market_update",
+          "template": "market-update-24hr.html"
+        }
+      ]
+    },
+    "short_term": {
+      "sequence": [
+        {
+          "delay_minutes": 5,
+          "action": "create_call_task",
+          "priority": "medium"
+        },
+        {
+          "delay_hours": 2,
+          "action": "send_property_info",
+          "template": "property-info-2hr.html"
+        },
+        {
+          "delay_hours": 24,
+          "action": "send_market_update",
+          "template": "market-update-24hr.html"
+        },
+        {
+          "delay_days": 7,
+          "action": "send_new_listings",
+          "template": "new-listings-weekly.html"
+        }
+      ]
+    }
+  },
+  "quality_metrics": {
+    "response_time_targets": {
+      "auto_reply": 60,
+      "human_contact": 300,
+      "first_call": 900
+    },
+    "success_metrics": {
+      "auto_reply_rate": 0.95,
+      "human_contact_rate": 0.90,
+      "first_call_rate": 0.85
+    }
+  },
+  "integration_settings": {
+    "pipedrive": {
+      "custom_fields": {
+        "lead_source": "custom_field_id_1",
+        "property_interest": "custom_field_id_2",
+        "price_range": "custom_field_id_3",
+        "timeline": "custom_field_id_4",
+        "property_type": "custom_field_id_5",
+        "zip_code": "custom_field_id_6",
+        "assigned_agent": "custom_field_id_7",
+        "territory": "custom_field_id_8",
+        "price_band": "custom_field_id_9"
+      }
+    },
+    "asana": {
+      "project_id": "lead-follow-up-project-id",
+      "custom_fields": {
+        "lead_id": "custom_field_id_1",
+        "priority": "custom_field_id_2",
+        "timeline": "custom_field_id_3"
+      }
+    },
+    "slack": {
+      "channels": {
+        "lead_notifications": "C1234567890",
+        "automation_alerts": "C1234567891",
+        "team_updates": "C1234567892"
+      }
+    }
+  },
+  "business_hours": {
+    "timezone": "America/Los_Angeles",
+    "weekdays": {
+      "start": "08:00",
+      "end": "18:00"
+    },
+    "weekends": {
+      "start": "09:00",
+      "end": "17:00"
+    },
+    "holidays": [
+      "2024-01-01",
+      "2024-07-04",
+      "2024-12-25"
+    ]
+  },
+  "backup_assignments": {
+    "mario_unavailable": "hunter@desantisrealtygroup.com",
+    "hunter_unavailable": "stone@desantisrealtygroup.com",
+    "stone_unavailable": "mario@desantisrealtygroup.com"
+  }
+}

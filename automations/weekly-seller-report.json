@@ -1,0 +1,447 @@
+{
+  "name": "DRG_Marketing_WeeklySchedule__GenerateSellerReport_v01",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 13 * * 5"
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "range": "A:Z",
+        "sheetId": "google-ads-metrics-sheet-id"
+      },
+      "id": "get-google-ads-metrics",
+      "name": "Get Google Ads Metrics",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 200],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "range": "A:Z",
+        "sheetId": "youtube-metrics-sheet-id"
+      },
+      "id": "get-youtube-metrics",
+      "name": "Get YouTube Metrics",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "range": "A:Z",
+        "sheetId": "instagram-metrics-sheet-id"
+      },
+      "id": "get-instagram-metrics",
+      "name": "Get Instagram Metrics",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 400],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "range": "A:Z",
+        "sheetId": "facebook-metrics-sheet-id"
+      },
+      "id": "get-facebook-metrics",
+      "name": "Get Facebook Metrics",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 500],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "range": "A:Z",
+        "sheetId": "gmb-metrics-sheet-id"
+      },
+      "id": "get-gmb-metrics",
+      "name": "Get GMB Metrics",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 600],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "sheetId": "seller-report-data-sheet-id",
+        "range": "A:Z",
+        "values": [
+          [
+            "={{ $now.format('YYYY-MM-DD') }}",
+            "={{ $json.google_ads_impressions }}",
+            "={{ $json.google_ads_clicks }}",
+            "={{ $json.google_ads_cost }}",
+            "={{ $json.google_ads_conversions }}",
+            "={{ $json.youtube_views }}",
+            "={{ $json.youtube_engagement }}",
+            "={{ $json.youtube_subscribers }}",
+            "={{ $json.instagram_reach }}",
+            "={{ $json.instagram_engagement }}",
+            "={{ $json.instagram_followers }}",
+            "={{ $json.facebook_reach }}",
+            "={{ $json.facebook_engagement }}",
+            "={{ $json.facebook_followers }}",
+            "={{ $json.gmb_views }}",
+            "={{ $json.gmb_actions }}",
+            "={{ $json.gmb_reviews }}"
+          ]
+        ]
+      },
+      "id": "aggregate-metrics",
+      "name": "Aggregate Metrics",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [680, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "to": "hunter@desantisrealtygroup.com",
+        "subject": "Weekly Seller Ad Report - {{ $now.format('YYYY-MM-DD') }}",
+        "message": "Hi Hunter,\n\nHere's your weekly seller ad report for {{ $now.format('YYYY-MM-DD') }}:\n\n**📊 GOOGLE ADS PERFORMANCE**\n• Impressions: {{ $json.google_ads_impressions }}\n• Clicks: {{ $json.google_ads_clicks }}\n• Cost: ${{ $json.google_ads_cost }}\n• Conversions: {{ $json.google_ads_conversions }}\n• CTR: {{ $json.google_ads_ctr }}%\n• CPC: ${{ $json.google_ads_cpc }}\n\n**🎥 YOUTUBE PERFORMANCE**\n• Views: {{ $json.youtube_views }}\n• Engagement: {{ $json.youtube_engagement }}%\n• Subscribers: {{ $json.youtube_subscribers }}\n• Watch Time: {{ $json.youtube_watch_time }}\n\n**📱 INSTAGRAM PERFORMANCE**\n• Reach: {{ $json.instagram_reach }}\n• Engagement: {{ $json.instagram_engagement }}%\n• Followers: {{ $json.instagram_followers }}\n• Profile Visits: {{ $json.instagram_profile_visits }}\n\n**📘 FACEBOOK PERFORMANCE**\n• Reach: {{ $json.facebook_reach }}\n• Engagement: {{ $json.facebook_engagement }}%\n• Followers: {{ $json.facebook_followers }}\n• Page Views: {{ $json.facebook_page_views }}\n\n**📍 GOOGLE MY BUSINESS PERFORMANCE**\n• Views: {{ $json.gmb_views }}\n• Actions: {{ $json.gmb_actions }}\n• Reviews: {{ $json.gmb_reviews }}\n• Calls: {{ $json.gmb_calls }}\n\n**🏆 TOP PERFORMING CREATIVES**\n{{ $json.top_creatives }}\n\n**📈 KEY INSIGHTS**\n{{ $json.key_insights }}\n\n**🎯 NEXT STEPS**\n{{ $json.next_steps }}\n\n**📊 DETAILED REPORT**\nView the full report with charts and analysis: {{ $json.report_url }}\n\n**📞 QUESTIONS?**\nIf you have any questions about this report or need additional analysis, please let me know.\n\nBest regards,\nDRG Automation System\n\n---\nThis report was automatically generated by the DRG Marketing Automation System.",
+        "options": {
+          "allowUnauthorizedCerts": false
+        }
+      },
+      "id": "create-email-draft",
+      "name": "Create Email Draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [900, 300],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-credentials",
+          "name": "DRG Gmail API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "channel": "weekly-content",
+        "text": "📊 **Weekly Seller Ad Report Ready for Review**\n\n**Report Date:** {{ $now.format('YYYY-MM-DD') }}\n**Generated:** {{ $now.format('HH:mm') }}\n\n**📈 Key Metrics Summary:**\n• Google Ads: {{ $json.google_ads_clicks }} clicks, ${{ $json.google_ads_cost }} spend\n• YouTube: {{ $json.youtube_views }} views, {{ $json.youtube_engagement }}% engagement\n• Instagram: {{ $json.instagram_reach }} reach, {{ $json.instagram_engagement }}% engagement\n• Facebook: {{ $json.facebook_reach }} reach, {{ $json.facebook_engagement }}% engagement\n• GMB: {{ $json.gmb_views }} views, {{ $json.gmb_actions }} actions\n\n**🏆 Top Performing Creatives:**\n{{ $json.top_creatives_summary }}\n\n**📊 Report Details:**\n• Email draft created for Hunter\n• Full report available in Google Sheets\n• Charts and analysis included\n\n**📧 Email Draft:** [Review Draft]({{ $json.email_draft_url }})\n**📊 Full Report:** [View Report]({{ $json.report_url }})\n\n@hunter Please review the email draft and send to sellers as needed.",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "📊 *Weekly Seller Ad Report Ready for Review*\n\n*Report Date:* {{ $now.format('YYYY-MM-DD') }}\n*Generated:* {{ $now.format('HH:mm') }}"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Google Ads:*\n{{ $json.google_ads_clicks }} clicks, ${{ $json.google_ads_cost }} spend"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*YouTube:*\n{{ $json.youtube_views }} views, {{ $json.youtube_engagement }}% engagement"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Instagram:*\n{{ $json.instagram_reach }} reach, {{ $json.instagram_engagement }}% engagement"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Facebook:*\n{{ $json.facebook_reach }} reach, {{ $json.facebook_engagement }}% engagement"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*GMB:*\n{{ $json.gmb_views }} views, {{ $json.gmb_actions }} actions"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Status:*\n✅ Report Generated"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*🏆 Top Performing Creatives:*\n{{ $json.top_creatives_summary }}"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📧 Review Email"
+                },
+                "url": "{{ $json.email_draft_url }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📊 View Report"
+                },
+                "url": "{{ $json.report_url }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "✅ Mark Sent"
+                },
+                "action_id": "mark_report_sent",
+                "value": "{{ $now.format('YYYY-MM-DD') }}"
+              }
+            ]
+          }
+        ],
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "slack-notification",
+      "name": "Slack Notification",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [1120, 300],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "slack-credentials",
+          "name": "DRG Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Weekly Seller Ad Report - {{ $now.format('YYYY-MM-DD') }}",
+        "notes": "**Weekly Seller Ad Report Task**\n\n**Report Date:** {{ $now.format('YYYY-MM-DD') }}\n**Generated:** {{ $now.format('HH:mm') }}\n\n**Report Status:**\n✅ Metrics aggregated\n✅ Email draft created\n✅ Slack notification sent\n\n**Next Steps:**\n- [ ] Review email draft\n- [ ] Customize content for specific sellers\n- [ ] Send to active sellers\n- [ ] Track email open rates\n- [ ] Follow up on questions\n\n**Key Metrics:**\n• Google Ads: {{ $json.google_ads_clicks }} clicks, ${{ $json.google_ads_cost }} spend\n• YouTube: {{ $json.youtube_views }} views, {{ $json.youtube_engagement }}% engagement\n• Instagram: {{ $json.instagram_reach }} reach, {{ $json.instagram_engagement }}% engagement\n• Facebook: {{ $json.facebook_reach }} reach, {{ $json.facebook_engagement }}% engagement\n• GMB: {{ $json.gmb_views }} views, {{ $json.gmb_actions }} actions\n\n**Report Links:**\n• Email Draft: {{ $json.email_draft_url }}\n• Full Report: {{ $json.report_url }}\n\n**Notes:**\n{{ $json.report_notes }}",
+        "dueDate": "={{ $now.plus({hours: 2}).toISO() }}",
+        "assignee": "hunter@desantisrealtygroup.com"
+      },
+      "id": "create-follow-up-task",
+      "name": "Create Follow-up Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1340, 300],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": true, \"message\": \"Weekly seller ad report generated successfully\", \"report_date\": $now.format('YYYY-MM-DD'), \"email_draft_id\": $json.email_draft_id, \"report_url\": $json.report_url, \"metrics_aggregated\": true } }}"
+      },
+      "id": "success-response",
+      "name": "Success Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1560, 300]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Google Ads Metrics",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get YouTube Metrics",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Instagram Metrics",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Facebook Metrics",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get GMB Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Google Ads Metrics": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get YouTube Metrics": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Instagram Metrics": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Facebook Metrics": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get GMB Metrics": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Metrics": {
+      "main": [
+        [
+          {
+            "node": "Create Email Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Email Draft": {
+      "main": [
+        [
+          {
+            "node": "Slack Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Notification": {
+      "main": [
+        [
+          {
+            "node": "Create Follow-up Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Follow-up Task": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2024-01-15T00:00:00.000Z",
+      "updatedAt": "2024-01-15T00:00:00.000Z",
+      "id": "drg-reporting",
+      "name": "DRG Reporting"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-15T00:00:00.000Z",
+  "versionId": "1"
+}

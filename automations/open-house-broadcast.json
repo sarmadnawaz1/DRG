@@ -1,0 +1,407 @@
+{
+  "name": "DRG_Marketing_OpenHouseScheduled__BroadcastHype_v01",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "open-house-calendar",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "open-house-calendar-webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "event-title-check",
+              "leftValue": "={{ $json.summary }}",
+              "rightValue": "Open House",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "validate-open-house",
+      "name": "Validate Open House",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "eventId": "={{ $json.id }}"
+      },
+      "id": "get-event-details",
+      "name": "Get Event Details",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1,
+      "position": [680, 200],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "google-calendar-credentials",
+          "name": "DRG Google Calendar API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "range": "A:Z",
+        "sheetId": "geo-farm-soi-sheet-id"
+      },
+      "id": "get-contact-list",
+      "name": "Get Contact List",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [900, 200],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Open House Voicemail - {{ $json.summary }}",
+        "message": "Hi, this is {{ $json.assigned_agent }} from Desantis Realty Group. I wanted to personally invite you to our open house this {{ $json.event_day }} at {{ $json.event_time }}. The property is located at {{ $json.property_address }} and is priced at {{ $json.property_price }}. This is a beautiful {{ $json.property_type }} with {{ $json.property_features }}. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!",
+        "phoneNumbers": "={{ $json.contact_phones }}",
+        "options": {
+          "voice": "female",
+          "speed": "normal",
+          "volume": "normal"
+        }
+      },
+      "id": "send-slybroadcast",
+      "name": "Send Slybroadcast",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1120, 200],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "slybroadcast-credentials",
+          "name": "DRG Slybroadcast API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "sheetId": "open-house-tracking-sheet-id",
+        "range": "A:Z",
+        "values": [
+          [
+            "={{ $now.format('YYYY-MM-DD HH:mm:ss') }}",
+            "={{ $json.summary }}",
+            "={{ $json.property_address }}",
+            "={{ $json.property_price }}",
+            "={{ $json.event_start }}",
+            "={{ $json.event_end }}",
+            "={{ $json.contact_count }}",
+            "={{ $json.slybroadcast_id }}",
+            "Sent",
+            "={{ $json.assigned_agent }}"
+          ]
+        ]
+      },
+      "id": "log-broadcast",
+      "name": "Log Broadcast",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1340, 200],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Open House Follow-up Voicemail - {{ $json.summary }}",
+        "message": "Hi, this is {{ $json.assigned_agent }} from Desantis Realty Group. Just a friendly reminder about our open house tomorrow at {{ $json.event_time }}. The property at {{ $json.property_address }} is still available at {{ $json.property_price }}. This is your last chance to see this beautiful {{ $json.property_type }} before it's gone! We'd love to see you there. For more information, call us at (831) 555-0123. Thanks, and we hope to see you tomorrow!",
+        "phoneNumbers": "={{ $json.contact_phones }}",
+        "scheduledTime": "={{ $json.event_start.minus({hours: 24}).toISO() }}",
+        "options": {
+          "voice": "female",
+          "speed": "normal",
+          "volume": "normal"
+        }
+      },
+      "id": "schedule-follow-up",
+      "name": "Schedule Follow-up",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1120, 400],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "slybroadcast-credentials",
+          "name": "DRG Slybroadcast API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "channel": "open-house-notifications",
+        "text": "🏠 **Open House Voicemail Sent!**\n\n**Property:** {{ $json.summary }}\n**Address:** {{ $json.property_address }}\n**Price:** {{ $json.property_price }}\n**Date:** {{ $json.event_start.format('YYYY-MM-DD') }}\n**Time:** {{ $json.event_start.format('HH:mm') }} - {{ $json.event_end.format('HH:mm') }}\n**Assigned Agent:** {{ $json.assigned_agent }}\n\n**Broadcast Details:**\n• Contacts: {{ $json.contact_count }}\n• Slybroadcast ID: {{ $json.slybroadcast_id }}\n• Follow-up scheduled: {{ $json.event_start.minus({hours: 24}).format('YYYY-MM-DD HH:mm') }}\n\n**Next Steps:**\n- Monitor for inbound calls\n- Track attendance\n- Follow up with interested parties\n\n**Tracking Sheet:** [View Log]({{ $json.tracking_sheet_url }})",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "🏠 *Open House Voicemail Sent!*\n\n*Property:* {{ $json.summary }}\n*Address:* {{ $json.property_address }}\n*Price:* {{ $json.property_price }}\n*Date:* {{ $json.event_start.format('YYYY-MM-DD') }}\n*Time:* {{ $json.event_start.format('HH:mm') }} - {{ $json.event_end.format('HH:mm') }}\n*Assigned Agent:* {{ $json.assigned_agent }}"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Contacts:*\n{{ $json.contact_count }}"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Slybroadcast ID:*\n{{ $json.slybroadcast_id }}"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Follow-up Scheduled:*\n{{ $json.event_start.minus({hours: 24}).format('YYYY-MM-DD HH:mm') }}"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Status:*\n✅ Sent"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📊 View Tracking"
+                },
+                "url": "{{ $json.tracking_sheet_url }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📞 Check Inbound"
+                },
+                "action_id": "check_inbound",
+                "value": "{{ $json.slybroadcast_id }}"
+              }
+            ]
+          }
+        ],
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "slack-notification",
+      "name": "Slack Notification",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [1560, 200],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "slack-credentials",
+          "name": "DRG Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Open House Follow-up - {{ $json.summary }}",
+        "notes": "**Open House Follow-up Task**\n\n**Property:** {{ $json.summary }}\n**Address:** {{ $json.property_address }}\n**Price:** {{ $json.property_price }}\n**Date:** {{ $json.event_start.format('YYYY-MM-DD') }}\n**Time:** {{ $json.event_start.format('HH:mm') }} - {{ $json.event_end.format('HH:mm') }}\n**Assigned Agent:** {{ $json.assigned_agent }}\n\n**Voicemail Sent:**\n• Contacts: {{ $json.contact_count }}\n• Slybroadcast ID: {{ $json.slybroadcast_id }}\n• Follow-up scheduled: {{ $json.event_start.minus({hours: 24}).format('YYYY-MM-DD HH:mm') }}\n\n**Follow-up Actions:**\n- [ ] Monitor inbound calls\n- [ ] Track attendance\n- [ ] Follow up with interested parties\n- [ ] Update lead status in Pipedrive\n- [ ] Schedule showings for interested parties\n\n**Notes:**\n{{ $json.event_description }}",
+        "dueDate": "={{ $json.event_start.plus({hours: 2}).toISO() }}",
+        "assignee": "={{ $json.assigned_agent_email }}"
+      },
+      "id": "create-follow-up-task",
+      "name": "Create Follow-up Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1780, 200],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": true, \"message\": \"Open house voicemail broadcast sent successfully\", \"property_address\": $json.property_address, \"event_date\": $json.event_start.format('YYYY-MM-DD'), \"contact_count\": $json.contact_count, \"slybroadcast_id\": $json.slybroadcast_id, \"follow_up_scheduled\": $json.event_start.minus({hours: 24}).format('YYYY-MM-DD HH:mm') } }}"
+      },
+      "id": "success-response",
+      "name": "Success Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [2000, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": false, \"message\": \"Event is not an open house\", \"event_title\": $json.summary, \"event_id\": $json.id } }}"
+      },
+      "id": "skip-response",
+      "name": "Skip Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [680, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate Open House",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Open House": {
+      "main": [
+        [
+          {
+            "node": "Get Event Details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skip Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Event Details": {
+      "main": [
+        [
+          {
+            "node": "Get Contact List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Contact List": {
+      "main": [
+        [
+          {
+            "node": "Send Slybroadcast",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Slybroadcast": {
+      "main": [
+        [
+          {
+            "node": "Log Broadcast",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Broadcast": {
+      "main": [
+        [
+          {
+            "node": "Slack Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "Log Broadcast",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Notification": {
+      "main": [
+        [
+          {
+            "node": "Create Follow-up Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Follow-up Task": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2024-01-15T00:00:00.000Z",
+      "updatedAt": "2024-01-15T00:00:00.000Z",
+      "id": "drg-open-house",
+      "name": "DRG Open House"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-15T00:00:00.000Z",
+  "versionId": "1"
+}

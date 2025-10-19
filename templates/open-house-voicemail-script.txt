@@ -1,0 +1,201 @@
+# Open House Voicemail Scripts
+
+## Primary Open House Invitation Script
+
+### Standard Script
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] and is priced at [Price]. This is a beautiful [Property Type] with [Key Features]. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+### Detailed Script
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] and is priced at [Price]. This is a beautiful [Property Type] with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's located in the [Neighborhood] neighborhood and is close to [Nearby Amenities]. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+## Follow-up Reminder Scripts
+
+### 24-Hour Reminder
+```
+Hi, this is [Agent Name] from Desantis Realty Group. Just a friendly reminder about our open house tomorrow at [Time]. The property at [Address] is still available at [Price]. This is your last chance to see this beautiful [Property Type] before it's gone! We'd love to see you there. For more information, call us at (831) 555-0123. Thanks, and we hope to see you tomorrow!
+```
+
+### Same-Day Reminder
+```
+Hi, this is [Agent Name] from Desantis Realty Group. Just a quick reminder that our open house at [Address] is happening today from [Start Time] to [End Time]. The property is priced at [Price] and is a beautiful [Property Type] with [Key Features]. We'd love to see you there! For more information, call us at (831) 555-0123. Thanks, and we hope to see you today!
+```
+
+## Property Type-Specific Scripts
+
+### Single Family Home
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] and is priced at [Price]. This is a beautiful single family home with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's perfect for families and is located in the [Neighborhood] neighborhood. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+### Condo
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] and is priced at [Price]. This is a beautiful condo with [Key Features]. The unit features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's perfect for first-time buyers and is located in the [Neighborhood] neighborhood. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+### Townhouse
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] and is priced at [Price]. This is a beautiful townhouse with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's perfect for families and is located in the [Neighborhood] neighborhood. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+### Luxury Home
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] and is priced at [Price]. This is a stunning luxury home with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's located in the prestigious [Neighborhood] neighborhood and offers [Luxury Features]. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+## Price Range-Specific Scripts
+
+### Entry-Level (Under $750K)
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] and is priced at [Price]. This is a beautiful [Property Type] with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's perfect for first-time buyers and is located in the [Neighborhood] neighborhood. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+### Mid-Range ($750K - $1.5M)
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] and is priced at [Price]. This is a beautiful [Property Type] with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's perfect for families and is located in the [Neighborhood] neighborhood. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+### High-End (Over $1.5M)
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] and is priced at [Price]. This is a stunning [Property Type] with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's located in the prestigious [Neighborhood] neighborhood and offers [Luxury Features]. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+## Location-Specific Scripts
+
+### Santa Cruz County
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] in Santa Cruz County and is priced at [Price]. This is a beautiful [Property Type] with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's perfect for [Target Audience] and is located in the [Neighborhood] neighborhood. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+### Los Gatos/Saratoga
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] in [City] and is priced at [Price]. This is a beautiful [Property Type] with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's perfect for [Target Audience] and is located in the [Neighborhood] neighborhood. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+### San Jose
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our open house this [Day] at [Time]. The property is located at [Address] in San Jose and is priced at [Price]. This is a beautiful [Property Type] with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's perfect for [Target Audience] and is located in the [Neighborhood] neighborhood. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the open house!
+```
+
+## Special Event Scripts
+
+### Broker Tour
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our broker tour this [Day] at [Time]. The property is located at [Address] and is priced at [Price]. This is a beautiful [Property Type] with [Key Features]. The home features [Bedrooms] bedrooms, [Bathrooms] bathrooms, and [Square Footage] square feet. It's perfect for [Target Audience] and is located in the [Neighborhood] neighborhood. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the broker tour!
+```
+
+### Community Event
+```
+Hi, this is [Agent Name] from Desantis Realty Group. I wanted to personally invite you to our community event this [Day] at [Time]. The event is located at [Address] and will feature [Event Details]. This is a great opportunity to learn about [Topic] and meet other community members. We'd love to see you there! For more information, call us at (831) 555-0123 or visit our website. Thanks, and we hope to see you at the event!
+```
+
+## Script Variables
+
+### Contact Variables
+- [Agent Name] - Assigned agent's name
+- [Agent Phone] - Agent's phone number
+- [Agent Email] - Agent's email address
+
+### Property Variables
+- [Address] - Property street address
+- [Price] - Formatted price (e.g., "$1,500,000")
+- [Property Type] - Type of property
+- [Key Features] - Main property features
+- [Bedrooms] - Number of bedrooms
+- [Bathrooms] - Number of bathrooms
+- [Square Footage] - Square footage with commas
+- [Neighborhood] - Specific neighborhood name
+- [Luxury Features] - Luxury property features
+
+### Event Variables
+- [Day] - Day of the week
+- [Time] - Event time
+- [Start Time] - Event start time
+- [End Time] - Event end time
+- [Date] - Event date
+- [Event Details] - Event description
+- [Topic] - Event topic
+
+### Location Variables
+- [City] - City name
+- [County] - County name
+- [Nearby Amenities] - Nearby amenities
+- [Target Audience] - Target buyer audience
+
+## Script Guidelines
+
+### Length
+- **Primary Script**: 30-45 seconds
+- **Follow-up Script**: 25-35 seconds
+- **Detailed Script**: 45-60 seconds
+
+### Tone
+- Professional but friendly
+- Enthusiastic but not pushy
+- Clear and concise
+- Personal and inviting
+
+### Content
+- Include key property details
+- Mention location benefits
+- Provide clear call-to-action
+- Include contact information
+
+### Compliance
+- Follow TCPA guidelines
+- Respect do-not-call lists
+- Include opt-out instructions
+- Maintain professional standards
+
+## Testing & Optimization
+
+### A/B Testing
+- Test different script lengths
+- Test different tones
+- Test different call-to-actions
+- Test different property details
+
+### Performance Metrics
+- Response rates
+- Attendance rates
+- Lead generation
+- Conversion rates
+
+### Optimization Strategy
+- Monitor performance metrics
+- Adjust based on results
+- Continuously improve
+- Test new approaches
+
+## Quality Assurance
+
+### Pre-Broadcast Checklist
+- [ ] Script reviewed and approved
+- [ ] All variables populated correctly
+- [ ] Contact list verified
+- [ ] Timing confirmed
+- [ ] Follow-up scheduled
+
+### Post-Broadcast Checklist
+- [ ] Broadcast logged
+- [ ] Team notified
+- [ ] Follow-up task created
+- [ ] Performance tracked
+- [ ] Results analyzed
+
+## Emergency Procedures
+
+### Technical Issues
+- Backup contact methods
+- Manual follow-up procedures
+- Error logging and reporting
+- Team notification protocols
+
+### Compliance Issues
+- Opt-out handling
+- Do-not-call list management
+- Legal compliance monitoring
+- Documentation requirements

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{subject}}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .email-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px 20px;
+        }
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .message {
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        .property-details {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .property-details h3 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+            font-size: 20px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+        .detail-value {
+            color: #2c3e50;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: transform 0.2s;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .social-links {
+            margin: 15px 0;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #3498db;
+            text-decoration: none;
+        }
+        .disclaimer {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+            .content {
+                padding: 20px 15px;
+            }
+            .detail-row {
+                flex-direction: column;
+            }
+            .detail-label {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>Desantis Realty Group</h1>
+            <p>Santa Cruz County's Premier Real Estate Team</p>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">
+                Hello {{recipient_name}},
+            </div>
+            
+            <div class="message">
+                {{message_content}}
+            </div>
+            
+            {{#if property_address}}
+            <div class="property-details">
+                <h3>Property Information</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Address:</span>
+                    <span class="detail-value">{{property_address}}</span>
+                </div>
+                {{#if property_price}}
+                <div class="detail-row">
+                    <span class="detail-label">Price:</span>
+                    <span class="detail-value">${{property_price}}</span>
+                </div>
+                {{/if}}
+                {{#if property_bedrooms}}
+                <div class="detail-row">
+                    <span class="detail-label">Bedrooms:</span>
+                    <span class="detail-value">{{property_bedrooms}}</span>
+                </div>
+                {{/if}}
+                {{#if property_bathrooms}}
+                <div class="detail-row">
+                    <span class="detail-label">Bathrooms:</span>
+                    <span class="detail-value">{{property_bathrooms}}</span>
+                </div>
+                {{/if}}
+                {{#if property_sqft}}
+                <div class="detail-row">
+                    <span class="detail-label">Square Feet:</span>
+                    <span class="detail-value">{{property_sqft}}</span>
+                </div>
+                {{/if}}
+            </div>
+            {{/if}}
+            
+            {{#if cta_text}}
+            <div style="text-align: center;">
+                <a href="{{cta_url}}" class="cta-button">{{cta_text}}</a>
+            </div>
+            {{/if}}
+            
+            <div class="message">
+                {{additional_content}}
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="social-links">
+                <a href="https://www.facebook.com/desantisrealtygroup">Facebook</a>
+                <a href="https://www.instagram.com/desantisrealtygroup">Instagram</a>
+                <a href="https://www.youtube.com/desantisrealtygroup">YouTube</a>
+                <a href="https://www.linkedin.com/company/desantisrealtygroup">LinkedIn</a>
+            </div>
+            
+            <p>
+                <strong>Desantis Realty Group</strong><br>
+                Coldwell Banker Realty<br>
+                Santa Cruz County, CA<br>
+                <a href="tel:+1831-555-0123">(831) 555-0123</a> | 
+                <a href="mailto:info@desantisrealtygroup.com">info@desantisrealtygroup.com</a>
+            </p>
+            
+            <div class="disclaimer">
+                <p>
+                    This email was sent to {{recipient_email}} because you expressed interest in our real estate services. 
+                    If you no longer wish to receive these emails, you can 
+                    <a href="{{unsubscribe_url}}" style="color: #3498db;">unsubscribe here</a>.
+                </p>
+                <p>
+                    Desantis Realty Group is licensed in California. Equal Housing Opportunity.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

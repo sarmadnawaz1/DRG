@@ -1,0 +1,335 @@
+# Lead Auto-Reply SMS Templates
+
+## Primary Templates
+
+### New Lead Welcome
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from Desantis Realty Group. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Property Information Request
+```
+{{first_name}}, here's the info on {{property_address}}: {{property_price}}, {{bedrooms}}bd/{{bathrooms}}ba, {{sqft}} sqft. Full details: {{property_url}}. When's a good time to chat? {{assigned_agent}} | DRG
+```
+
+### Open House Invitation
+```
+Open House Alert! {{property_address}} - {{property_price}} - This {{day}} {{time}}. Virtual tour: {{tour_url}}. Questions? Call {{assigned_agent}} at {{phone}}. DRG
+```
+
+### Follow-up Reminder
+```
+Hi {{first_name}}, following up on {{property_address}}. Still interested? I have similar properties that might be perfect. Call me: {{phone}}. {{assigned_agent}} | DRG
+```
+
+## Territory-Specific Templates
+
+### Santa Cruz County
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Los Gatos/Saratoga
+```
+Hi {{first_name}}! Thanks for your interest in Los Gatos/Saratoga real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### San Jose
+```
+Hi {{first_name}}! Thanks for your interest in San Jose real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+## Price Band-Specific Templates
+
+### Entry-Level (Under $750K)
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Mid-Range ($750K - $1.5M)
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### High-End (Over $1.5M)
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+## Lead Source-Specific Templates
+
+### Website Form
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Meta Lead Ad
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### QR Code
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Referral
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Open House
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Social Media
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+## Property Type-Specific Templates
+
+### Single Family Home
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Condo
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Townhouse
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Investment Property
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Luxury Home
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+## Timeline-Specific Templates
+
+### Immediate (30 days)
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Short-term (90 days)
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Medium-term (6 months)
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Long-term (1 year)
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+### Exploring
+```
+Hi {{first_name}}! Thanks for your interest in Santa Cruz real estate. I'm {{assigned_agent}} from DRG. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{assigned_agent}} | DRG
+```
+
+## Follow-up Templates
+
+### 30-Minute Follow-up
+```
+Hi {{first_name}}, following up on your Santa Cruz real estate inquiry. I've prepared some information for you. When's a good time to chat? {{assigned_agent}} | DRG
+```
+
+### 2-Hour Follow-up
+```
+Hi {{first_name}}, following up on your Santa Cruz real estate inquiry. I've prepared some information for you. When's a good time to chat? {{assigned_agent}} | DRG
+```
+
+### 24-Hour Follow-up
+```
+Hi {{first_name}}, following up on your Santa Cruz real estate inquiry. I've prepared some information for you. When's a good time to chat? {{assigned_agent}} | DRG
+```
+
+### Weekly Follow-up
+```
+Hi {{first_name}}, following up on your Santa Cruz real estate inquiry. I've prepared some information for you. When's a good time to chat? {{assigned_agent}} | DRG
+```
+
+## Appointment & Showing Templates
+
+### Showing Confirmation
+```
+Confirmed: {{property_address}} showing on {{date}} at {{time}}. Meeting at {{meeting_location}}. My cell: {{phone}}. See you soon! {{assigned_agent}} | DRG
+```
+
+### Showing Reminder
+```
+Reminder: {{property_address}} showing tomorrow at {{time}}. Address: {{full_address}}. Questions? Call {{phone}}. {{assigned_agent}} | DRG
+```
+
+### Appointment Reschedule
+```
+Hi {{first_name}}, need to reschedule {{property_address}} showing. Available times: {{available_times}}. Please reply with your preference. {{assigned_agent}} | DRG
+```
+
+## Marketing & Content Templates
+
+### New Listing Alert
+```
+New Listing! {{property_address}} - {{property_price}} - {{bedrooms}}bd/{{bathrooms}}ba. Virtual tour: {{tour_url}}. Interested? Reply YES. {{assigned_agent}} | DRG
+```
+
+### Price Reduction Alert
+```
+Price Drop! {{property_address}} reduced to {{new_price}} (was {{old_price}}). Virtual tour: {{tour_url}}. Questions? Call {{phone}}. {{assigned_agent}} | DRG
+```
+
+### Market Update
+```
+{{first_name}}, Santa Cruz market update: {{market_stats}}. Your property {{property_address}} is performing {{performance}}. Full report: {{report_url}}. {{assigned_agent}} | DRG
+```
+
+## Client Communication Templates
+
+### Contract Update
+```
+{{first_name}}, contract update for {{property_address}}: {{update_details}}. Next step: {{next_action}}. Questions? Call {{phone}}. {{assigned_agent}} | DRG
+```
+
+### Closing Reminder
+```
+Closing reminder: {{property_address}} closes {{closing_date}} at {{closing_time}} at {{closing_location}}. Bring: {{required_documents}}. {{assigned_agent}} | DRG
+```
+
+### Post-Closing Follow-up
+```
+Congratulations {{first_name}}! Welcome to your new home at {{property_address}}. Moving resources: {{moving_resources_url}}. Need anything? Call {{phone}}. {{assigned_agent}} | DRG
+```
+
+## Team Communication Templates
+
+### Lead Assignment
+```
+New lead assigned: {{lead_name}} - {{property_interest}} - {{contact_info}}. Source: {{lead_source}}. Please respond within 5 minutes. DRG
+```
+
+### Task Reminder
+```
+Task reminder: {{task_description}} for {{property_address}} due {{due_date}}. Status: {{current_status}}. Update needed? Reply with status. DRG
+```
+
+### Team Update
+```
+Team update: {{update_type}} for {{property_address}}. Details: {{update_details}}. Questions? Check Slack #{{channel_name}}. DRG
+```
+
+## Emergency & Urgent Templates
+
+### Urgent Response Needed
+```
+URGENT: {{first_name}}, immediate response needed for {{property_address}}. Call {{phone}} now. {{assigned_agent}} | DRG
+```
+
+### Market Opportunity
+```
+Time-sensitive: {{property_address}} - {{opportunity_details}}. Must act by {{deadline}}. Call {{phone}} immediately. {{assigned_agent}} | DRG
+```
+
+### Contract Deadline
+```
+DEADLINE: {{contract_item}} for {{property_address}} due {{deadline}}. Action required: {{required_action}}. Call {{phone}}. {{assigned_agent}} | DRG
+```
+
+## Template Variables Reference
+
+### Contact Variables
+- {{first_name}} - Recipient's first name
+- {{last_name}} - Recipient's last name
+- {{full_name}} - Recipient's full name
+- {{phone}} - Recipient's phone number
+- {{email}} - Recipient's email address
+
+### Property Variables
+- {{property_address}} - Property street address
+- {{property_price}} - Property listing price
+- {{bedrooms}} - Number of bedrooms
+- {{bathrooms}} - Number of bathrooms
+- {{sqft}} - Square footage
+- {{property_url}} - Property listing URL
+- {{tour_url}} - Virtual tour URL
+
+### Agent Variables
+- {{assigned_agent}} - Assigned agent's name
+- {{assigned_agent_phone}} - Agent's phone number
+- {{assigned_agent_email}} - Agent's email address
+
+### Date/Time Variables
+- {{date}} - Specific date
+- {{time}} - Specific time
+- {{day}} - Day of week
+- {{deadline}} - Deadline date/time
+
+### System Variables
+- {{lead_source}} - Where lead originated
+- {{property_type}} - Type of property
+- {{market_area}} - Geographic market area
+- {{update_type}} - Type of update/notification
+
+## Usage Guidelines
+
+### Character Limits
+- Keep messages under 160 characters when possible
+- Use abbreviations sparingly and only when necessary
+- Test messages on different devices and carriers
+
+### Tone & Style
+- Professional but friendly
+- Clear and concise
+- Action-oriented when appropriate
+- Include clear call-to-action
+
+### Personalization
+- Always use recipient's name when available
+- Reference specific property details
+- Include relevant agent information
+- Customize based on lead source and context
+
+### Compliance
+- Include opt-out instructions for marketing messages
+- Respect do-not-call lists
+- Follow TCPA guidelines
+- Maintain professional standards
+
+### Testing
+- Test all templates before deployment
+- Verify all variables populate correctly
+- Check message length and formatting
+- Ensure links work properly
+
+## Template Customization
+
+### For Different Markets
+- Santa Cruz County: Focus on coastal lifestyle
+- Los Gatos/Saratoga: Emphasize Silicon Valley proximity
+- San Jose: Highlight urban amenities
+
+### For Different Lead Sources
+- Website forms: More detailed information
+- Social media: Shorter, more casual tone
+- Referrals: Emphasize relationship aspect
+- Open houses: Immediate follow-up focus
+
+### For Different Property Types
+- Single family homes: Family-focused messaging
+- Condos: Lifestyle and convenience emphasis
+- Luxury properties: Exclusivity and prestige
+- Investment properties: ROI and market data

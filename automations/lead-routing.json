@@ -1,0 +1,630 @@
+{
+  "name": "DRG_Sales_LeadCaptured__RouteAndRespond_v01",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-capture",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "lead-capture-webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "required-fields-check",
+              "leftValue": "={{ $json.email || $json.phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "isNotEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "validate-lead",
+      "name": "Validate Lead",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "={{ $json.first_name }} {{ $json.last_name }}",
+        "email": "={{ $json.email }}",
+        "phone": "={{ $json.phone }}",
+        "orgName": "={{ $json.company || 'Individual' }}",
+        "visibleTo": "3",
+        "addTime": "={{ $now.toISO() }}",
+        "customFields": {
+          "lead_source": "={{ $json.lead_source || 'Website' }}",
+          "property_interest": "={{ $json.property_interest || 'General Inquiry' }}",
+          "price_range": "={{ $json.price_range || 'Not Specified' }}",
+          "timeline": "={{ $json.timeline || 'Not Specified' }}",
+          "property_type": "={{ $json.property_type || 'Not Specified' }}",
+          "zip_code": "={{ $json.zip_code || 'Not Specified' }}",
+          "notes": "={{ $json.message || $json.notes || 'No additional notes' }}"
+        }
+      },
+      "id": "create-pipedrive-lead",
+      "name": "Create Pipedrive Lead",
+      "type": "n8n-nodes-base.pipedrive",
+      "typeVersion": 1,
+      "position": [680, 200],
+      "credentials": {
+        "pipedriveApi": {
+          "id": "pipedrive-credentials",
+          "name": "DRG Pipedrive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "zip-code-check",
+              "leftValue": "={{ $json.zip_code }}",
+              "rightValue": "95060,95061,95062,95063,95064,95065,95066,95067",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "territory-assignment",
+      "name": "Territory Assignment",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [900, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "price-range-check",
+              "leftValue": "={{ $json.price_range }}",
+              "rightValue": "750000",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "price-band-assignment",
+      "name": "Price Band Assignment",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1120, 100]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "personId": "={{ $json.id }}",
+        "updateFields": {
+          "owner_id": "mario@desantisrealtygroup.com",
+          "customFields": {
+            "assigned_agent": "Mario Desantis",
+            "territory": "Santa Cruz County",
+            "price_band": "High-End"
+          }
+        }
+      },
+      "id": "assign-mario",
+      "name": "Assign Mario",
+      "type": "n8n-nodes-base.pipedrive",
+      "typeVersion": 1,
+      "position": [1340, 100],
+      "credentials": {
+        "pipedriveApi": {
+          "id": "pipedrive-credentials",
+          "name": "DRG Pipedrive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "personId": "={{ $json.id }}",
+        "updateFields": {
+          "owner_id": "hunter@desantisrealtygroup.com",
+          "customFields": {
+            "assigned_agent": "Hunter",
+            "territory": "Santa Cruz County",
+            "price_band": "Mid-Range"
+          }
+        }
+      },
+      "id": "assign-hunter",
+      "name": "Assign Hunter",
+      "type": "n8n-nodes-base.pipedrive",
+      "typeVersion": 1,
+      "position": [1340, 200],
+      "credentials": {
+        "pipedriveApi": {
+          "id": "pipedrive-credentials",
+          "name": "DRG Pipedrive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "personId": "={{ $json.id }}",
+        "updateFields": {
+          "owner_id": "stone@desantisrealtygroup.com",
+          "customFields": {
+            "assigned_agent": "Stone",
+            "territory": "Santa Cruz County",
+            "price_band": "Entry-Level"
+          }
+        }
+      },
+      "id": "assign-stone",
+      "name": "Assign Stone",
+      "type": "n8n-nodes-base.pipedrive",
+      "typeVersion": 1,
+      "position": [1340, 300],
+      "credentials": {
+        "pipedriveApi": {
+          "id": "pipedrive-credentials",
+          "name": "DRG Pipedrive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "personId": "={{ $json.id }}",
+        "updateFields": {
+          "owner_id": "mario@desantisrealtygroup.com",
+          "customFields": {
+            "assigned_agent": "Mario Desantis",
+            "territory": "Los Gatos/Saratoga",
+            "price_band": "High-End"
+          }
+        }
+      },
+      "id": "assign-mario-lg",
+      "name": "Assign Mario (LG)",
+      "type": "n8n-nodes-base.pipedrive",
+      "typeVersion": 1,
+      "position": [1340, 400],
+      "credentials": {
+        "pipedriveApi": {
+          "id": "pipedrive-credentials",
+          "name": "DRG Pipedrive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "personId": "={{ $json.id }}",
+        "updateFields": {
+          "owner_id": "hunter@desantisrealtygroup.com",
+          "customFields": {
+            "assigned_agent": "Hunter",
+            "territory": "San Jose",
+            "price_band": "Mid-Range"
+          }
+        }
+      },
+      "id": "assign-hunter-sj",
+      "name": "Assign Hunter (SJ)",
+      "type": "n8n-nodes-base.pipedrive",
+      "typeVersion": 1,
+      "position": [1340, 500],
+      "credentials": {
+        "pipedriveApi": {
+          "id": "pipedrive-credentials",
+          "name": "DRG Pipedrive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "to": "={{ $json.email }}",
+        "subject": "Thank you for your interest in Santa Cruz Real Estate!",
+        "message": "Hi {{ $json.first_name }},\n\nThank you for reaching out to Desantis Realty Group! We're excited to help you with your real estate needs in Santa Cruz County.\n\n**What happens next?**\n• Your inquiry has been received and assigned to our team\n• We'll review your requirements and prepare relevant information\n• You'll receive a personalized response within 5 minutes\n• We'll schedule a consultation to discuss your needs\n\n**In the meantime, here are some helpful resources:**\n• [Santa Cruz County Market Report](https://www.desantisrealtygroup.com/market-report)\n• [First Time Buyer Guide](https://www.desantisrealtygroup.com/buyer-guide)\n• [Property Search](https://www.desantisrealtygroup.com/search)\n• [Virtual Tours](https://www.desantisrealtygroup.com/tours)\n\n**Contact Information:**\n📞 (831) 555-0123\n📧 info@desantisrealtygroup.com\n🌐 www.desantisrealtygroup.com\n\nWe look forward to helping you find your perfect home!\n\nBest regards,\nMario Desantis\nDesantis Realty Group\nColdwell Banker Realty\n\n---\nThis email was sent because you expressed interest in our real estate services. If you no longer wish to receive these emails, you can unsubscribe here.",
+        "options": {
+          "allowUnauthorizedCerts": false
+        }
+      },
+      "id": "send-auto-reply-email",
+      "name": "Send Auto-Reply Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [1560, 200],
+      "credentials": {
+        "smtp": {
+          "id": "gmail-smtp-credentials",
+          "name": "DRG Gmail SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "to": "={{ $json.phone }}",
+        "message": "Hi {{ $json.first_name }}! Thanks for your interest in Santa Cruz real estate. I'm {{ $json.assigned_agent }} from Desantis Realty Group. I'll send you detailed info shortly and call you within 5 minutes to discuss your needs. Best, {{ $json.assigned_agent }} | DRG"
+      },
+      "id": "send-auto-reply-sms",
+      "name": "Send Auto-Reply SMS",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [1560, 300],
+      "credentials": {
+        "twilioApi": {
+          "id": "twilio-credentials",
+          "name": "DRG Twilio API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Call Lead - {{ $json.first_name }} {{ $json.last_name }}",
+        "notes": "**Lead Contact Request**\n\n**Lead:** {{ $json.first_name }} {{ $json.last_name }}\n**Contact:** {{ $json.phone }}\n**Email:** {{ $json.email }}\n**Source:** {{ $json.lead_source }}\n**Property Interest:** {{ $json.property_interest }}\n**Price Range:** {{ $json.price_range }}\n**Timeline:** {{ $json.timeline }}\n**Assigned Agent:** {{ $json.assigned_agent }}\n\n**Action Required:**\n- [ ] Call lead within 5 minutes\n- [ ] Discuss property requirements\n- [ ] Schedule consultation if needed\n- [ ] Update lead status in Pipedrive\n\n**Notes:**\n{{ $json.notes }}",
+        "dueDate": "={{ $now.plus({minutes: 5}).toISO() }}",
+        "assignee": "={{ $json.assigned_agent_email }}"
+      },
+      "id": "create-call-task",
+      "name": "Create Call Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1780, 200],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "channel": "lead-notifications",
+        "text": "🎯 **New Lead Captured!**\n\n**Lead:** {{ $json.first_name }} {{ $json.last_name }}\n**Contact:** {{ $json.phone }} | {{ $json.email }}\n**Source:** {{ $json.lead_source }}\n**Property Interest:** {{ $json.property_interest }}\n**Price Range:** {{ $json.price_range }}\n**Timeline:** {{ $json.timeline }}\n**Assigned Agent:** {{ $json.assigned_agent }}\n**Territory:** {{ $json.territory }}\n**Price Band:** {{ $json.price_band }}\n\n**Response Status:**\n✅ Auto-reply email sent\n✅ Auto-reply SMS sent\n✅ Call task created (5 min)\n\n**Pipedrive Lead:** [View Lead]({{ $json.pipedrive_lead_url }})\n**Asana Task:** [Call Task]({{ $json.asana_task_url }})\n\n@{{ $json.assigned_agent_slack }} Please call this lead within 5 minutes!",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "🎯 *New Lead Captured!*\n\n*Lead:* {{ $json.first_name }} {{ $json.last_name }}\n*Contact:* {{ $json.phone }} | {{ $json.email }}\n*Source:* {{ $json.lead_source }}\n*Property Interest:* {{ $json.property_interest }}\n*Price Range:* {{ $json.price_range }}\n*Timeline:* {{ $json.timeline }}"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Assigned Agent:*\n{{ $json.assigned_agent }}"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Territory:*\n{{ $json.territory }}"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Price Band:*\n{{ $json.price_band }}"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Response Time:*\n< 1 minute"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Response Status:*\n✅ Auto-reply email sent\n✅ Auto-reply SMS sent\n✅ Call task created (5 min)"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📞 Call Now"
+                },
+                "style": "primary",
+                "url": "tel:{{ $json.phone }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📋 View Lead"
+                },
+                "url": "{{ $json.pipedrive_lead_url }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "✅ Mark Called"
+                },
+                "action_id": "mark_called",
+                "value": "{{ $json.id }}"
+              }
+            ]
+          }
+        ],
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "slack-notification",
+      "name": "Slack Notification",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [2000, 200],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "slack-credentials",
+          "name": "DRG Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": true, \"message\": \"Lead captured and routed successfully\", \"lead_id\": $json.id, \"assigned_agent\": $json.assigned_agent, \"territory\": $json.territory, \"price_band\": $json.price_band, \"response_time\": $now.diff($json.created_at, 'seconds') } }}"
+      },
+      "id": "success-response",
+      "name": "Success Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [2220, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": false, \"message\": \"Invalid lead data - missing required fields\", \"received_data\": $json } }}"
+      },
+      "id": "error-response",
+      "name": "Error Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [680, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Lead": {
+      "main": [
+        [
+          {
+            "node": "Create Pipedrive Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Pipedrive Lead": {
+      "main": [
+        [
+          {
+            "node": "Territory Assignment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Territory Assignment": {
+      "main": [
+        [
+          {
+            "node": "Price Band Assignment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Assign Mario (LG)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Price Band Assignment": {
+      "main": [
+        [
+          {
+            "node": "Assign Stone",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Assign Hunter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Assign Mario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assign Mario": {
+      "main": [
+        [
+          {
+            "node": "Send Auto-Reply Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assign Hunter": {
+      "main": [
+        [
+          {
+            "node": "Send Auto-Reply Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assign Stone": {
+      "main": [
+        [
+          {
+            "node": "Send Auto-Reply Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assign Mario (LG)": {
+      "main": [
+        [
+          {
+            "node": "Send Auto-Reply Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assign Hunter (SJ)": {
+      "main": [
+        [
+          {
+            "node": "Send Auto-Reply Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Auto-Reply Email": {
+      "main": [
+        [
+          {
+            "node": "Send Auto-Reply SMS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Auto-Reply SMS": {
+      "main": [
+        [
+          {
+            "node": "Create Call Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Call Task": {
+      "main": [
+        [
+          {
+            "node": "Slack Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Notification": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2024-01-15T00:00:00.000Z",
+      "updatedAt": "2024-01-15T00:00:00.000Z",
+      "id": "drg-leads",
+      "name": "DRG Leads"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-15T00:00:00.000Z",
+  "versionId": "1"
+}

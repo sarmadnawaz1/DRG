@@ -1,0 +1,672 @@
+{
+  "name": "DRG_Listings_NewDeal__ScaffoldProject_v01",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "listing-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "listing-intake-webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "deal-stage-check",
+              "leftValue": "={{ $json.deal.stage_id }}",
+              "rightValue": "listing-prep-stage-id",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "stage-filter",
+      "name": "Check Deal Stage",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "resource": "deal",
+        "operation": "get",
+        "dealId": "={{ $json.deal.id }}"
+      },
+      "id": "get-deal-details",
+      "name": "Get Deal Details",
+      "type": "n8n-nodes-base.pipedrive",
+      "typeVersion": 1,
+      "position": [680, 200],
+      "credentials": {
+        "pipedriveApi": {
+          "id": "pipedrive-credentials",
+          "name": "DRG Pipedrive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "person",
+        "operation": "get",
+        "personId": "={{ $json.person_id }}"
+      },
+      "id": "get-person-details",
+      "name": "Get Person Details",
+      "type": "n8n-nodes-base.pipedrive",
+      "typeVersion": 1,
+      "position": [900, 200],
+      "credentials": {
+        "pipedriveApi": {
+          "id": "pipedrive-credentials",
+          "name": "DRG Pipedrive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "={{ $json.title }} - {{ $json.person.name }}",
+        "notes": "Property listing project for {{ $json.title }}\n\nDeal ID: {{ $json.id }}\nPerson: {{ $json.person.name }}\nPrice: ${{ $json.value }}\n\nCreated by DRG Listing Intake Automation",
+        "public": false,
+        "templateId": "listing-project-template-id"
+      },
+      "id": "create-asana-project",
+      "name": "Create Asana Project",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1120, 200],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "={{ $json.title }} - {{ $json.person.name }}",
+        "folderId": "DRG_Listings_Folder_ID",
+        "options": {
+          "description": "Property listing folder for {{ $json.title }}\n\nDeal ID: {{ $json.id }}\nPerson: {{ $json.person.name }}\nPrice: ${{ $json.value }}\nCreated: {{ $now.format('YYYY-MM-DD') }}"
+        }
+      },
+      "id": "create-drive-folder",
+      "name": "Create Drive Folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1120, 400],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "={{ $json.title }} - {{ $json.person.name }}",
+        "folderId": "={{ $json.id }}",
+        "options": {
+          "description": "Property photos and media assets"
+        }
+      },
+      "id": "create-photos-subfolder",
+      "name": "Create Photos Subfolder",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1340, 300],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "16x9_Guided",
+        "folderId": "={{ $json.id }}",
+        "options": {
+          "description": "16:9 aspect ratio guided tour videos"
+        }
+      },
+      "id": "create-16x9-guided",
+      "name": "Create 16x9 Guided",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1340, 400],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "16x9_Unbranded",
+        "folderId": "={{ $json.id }}",
+        "options": {
+          "description": "16:9 aspect ratio unbranded videos for MLS"
+        }
+      },
+      "id": "create-16x9-unbranded",
+      "name": "Create 16x9 Unbranded",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1340, 500],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "9x16_Branded",
+        "folderId": "={{ $json.id }}",
+        "options": {
+          "description": "9:16 aspect ratio branded videos for social media"
+        }
+      },
+      "id": "create-9x16-branded",
+      "name": "Create 9x16 Branded",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1340, 600],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "9x16_Unbranded",
+        "folderId": "={{ $json.id }}",
+        "options": {
+          "description": "9:16 aspect ratio unbranded videos for social media"
+        }
+      },
+      "id": "create-9x16-unbranded",
+      "name": "Create 9x16 Unbranded",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1340, 700],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "3D",
+        "folderId": "={{ $json.id }}",
+        "options": {
+          "description": "3D tour and virtual staging files"
+        }
+      },
+      "id": "create-3d-folder",
+      "name": "Create 3D Folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1340, 800],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Thumbnails",
+        "folderId": "={{ $json.id }}",
+        "options": {
+          "description": "Video thumbnails and preview images"
+        }
+      },
+      "id": "create-thumbnails",
+      "name": "Create Thumbnails",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1340, 900],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Drafts",
+        "folderId": "={{ $json.id }}",
+        "options": {
+          "description": "Draft content awaiting approval"
+        }
+      },
+      "id": "create-drafts",
+      "name": "Create Drafts",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1340, 1000],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Finals",
+        "folderId": "={{ $json.id }}",
+        "options": {
+          "description": "Final approved content ready for distribution"
+        }
+      },
+      "id": "create-finals",
+      "name": "Create Finals",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1340, 1100],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Editor Notes",
+        "folderId": "={{ $json.id }}",
+        "options": {
+          "description": "Editor notes and revision requests"
+        }
+      },
+      "id": "create-editor-notes",
+      "name": "Create Editor Notes",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1340, 1200],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "channel": "listing-{{ $json.title.toLowerCase().replace(/[^a-z0-9]/g, '') }}",
+        "text": "🏡 **New Listing Project Created**\n\n**Property:** {{ $json.title }}\n**Client:** {{ $json.person.name }}\n**Price:** ${{ $json.value }}\n**Deal ID:** {{ $json.id }}\n\n📁 **Drive Folder:** [Open Folder]({{ $json.drive_folder_url }})\n📋 **Asana Project:** [View Project]({{ $json.asana_project_url }})\n\n**Team Assignments:**\n• Staging: [To be assigned]\n• Photography: [To be assigned]\n• Video: [To be assigned]\n• Editing: [To be assigned]\n• Publishing: [To be assigned]\n\n**Next Steps:**\n1. Schedule property staging\n2. Coordinate photography shoot\n3. Plan video production timeline\n\n@channel Let's make this listing shine! ✨",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "create-slack-channel",
+      "name": "Create Slack Channel",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [1560, 200],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "slack-credentials",
+          "name": "DRG Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Property Staging",
+        "projectId": "={{ $json.asana_project_id }}",
+        "notes": "Coordinate property staging for {{ $json.title }}\n\n**Timeline:** TBD\n**Contact:** {{ $json.person.name }}\n**Budget:** TBD\n\n**Tasks:**\n- [ ] Schedule staging consultation\n- [ ] Coordinate with staging company\n- [ ] Arrange furniture delivery\n- [ ] Final staging walkthrough",
+        "dueDate": "={{ $now.plus({days: 3}).toISO() }}",
+        "assignee": "stone@desantisrealtygroup.com"
+      },
+      "id": "create-staging-task",
+      "name": "Create Staging Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1780, 100],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Photography Shoot",
+        "projectId": "={{ $json.asana_project_id }}",
+        "notes": "Schedule and coordinate photography shoot for {{ $json.title }}\n\n**Timeline:** After staging completion\n**Photographer:** TBD\n**Contact:** {{ $json.person.name }}\n\n**Tasks:**\n- [ ] Book photographer\n- [ ] Schedule shoot date\n- [ ] Prepare property for photos\n- [ ] Review and approve photos",
+        "dueDate": "={{ $now.plus({days: 7}).toISO() }}",
+        "assignee": "stone@desantisrealtygroup.com"
+      },
+      "id": "create-photography-task",
+      "name": "Create Photography Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1780, 200],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Video Production",
+        "projectId": "={{ $json.asana_project_id }}",
+        "notes": "Coordinate video production for {{ $json.title }}\n\n**Timeline:** After photography\n**Videographer:** Azmain\n**Contact:** {{ $json.person.name }}\n\n**Tasks:**\n- [ ] Schedule video shoot\n- [ ] Prepare video script\n- [ ] Record property tour\n- [ ] Edit and review video",
+        "dueDate": "={{ $now.plus({days: 10}).toISO() }}",
+        "assignee": "azmain@desantisrealtygroup.com"
+      },
+      "id": "create-video-task",
+      "name": "Create Video Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1780, 300],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Content Publishing",
+        "projectId": "={{ $json.asana_project_id }}",
+        "notes": "Publish content across all platforms for {{ $json.title }}\n\n**Timeline:** After video approval\n**Contact:** {{ $json.person.name }}\n\n**Tasks:**\n- [ ] Upload to YouTube\n- [ ] Post to Instagram/Facebook\n- [ ] Update MLS listing\n- [ ] Create marketing materials",
+        "dueDate": "={{ $now.plus({days: 14}).toISO() }}",
+        "assignee": "hunter@desantisrealtygroup.com"
+      },
+      "id": "create-publishing-task",
+      "name": "Create Publishing Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1780, 400],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": true, \"message\": \"Listing project scaffolded successfully\", \"deal_id\": $json.id, \"asana_project_id\": $json.asana_project_id, \"drive_folder_id\": $json.drive_folder_id, \"slack_channel\": $json.slack_channel } }}"
+      },
+      "id": "success-response",
+      "name": "Success Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [2000, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": false, \"message\": \"Deal stage not set to Listing Prep\", \"deal_id\": $json.deal.id, \"current_stage\": $json.deal.stage_id } }}"
+      },
+      "id": "skip-response",
+      "name": "Skip Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [680, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check Deal Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Deal Stage": {
+      "main": [
+        [
+          {
+            "node": "Get Deal Details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skip Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Deal Details": {
+      "main": [
+        [
+          {
+            "node": "Get Person Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Person Details": {
+      "main": [
+        [
+          {
+            "node": "Create Asana Project",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Drive Folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Asana Project": {
+      "main": [
+        [
+          {
+            "node": "Create Slack Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Drive Folder": {
+      "main": [
+        [
+          {
+            "node": "Create Photos Subfolder",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create 16x9 Guided",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create 16x9 Unbranded",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create 9x16 Branded",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create 9x16 Unbranded",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create 3D Folder",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Thumbnails",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Drafts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Finals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Editor Notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Slack Channel": {
+      "main": [
+        [
+          {
+            "node": "Create Staging Task",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Photography Task",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Video Task",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Publishing Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Staging Task": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Photography Task": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Video Task": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Publishing Task": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2024-01-15T00:00:00.000Z",
+      "updatedAt": "2024-01-15T00:00:00.000Z",
+      "id": "drg-listings",
+      "name": "DRG Listings"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-15T00:00:00.000Z",
+  "versionId": "1"
+}

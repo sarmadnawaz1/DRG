@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank you for your interest in Santa Cruz Real Estate!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .email-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px 20px;
+        }
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .message {
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        .next-steps {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .next-steps h3 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+            font-size: 20px;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+        .step-number {
+            background-color: #3498db;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .step-text {
+            color: #555;
+        }
+        .resources {
+            background-color: #e8f5e8;
+            border-left: 4px solid #27ae60;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .resources h3 {
+            margin: 0 0 15px 0;
+            color: #27ae60;
+            font-size: 20px;
+        }
+        .resource-link {
+            display: block;
+            color: #3498db;
+            text-decoration: none;
+            margin-bottom: 8px;
+            padding: 5px 0;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.3s ease;
+        }
+        .resource-link:hover {
+            border-bottom: 1px solid #3498db;
+        }
+        .contact-info {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .contact-info h3 {
+            margin: 0 0 15px 0;
+            color: #856404;
+            font-size: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            color: #856404;
+        }
+        .contact-icon {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: transform 0.2s;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .social-links {
+            margin: 15px 0;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #3498db;
+            text-decoration: none;
+        }
+        .disclaimer {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+            .content {
+                padding: 20px 15px;
+            }
+            .step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .step-number {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>Desantis Realty Group</h1>
+            <p>Santa Cruz County's Premier Real Estate Team</p>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">
+                Hi {{first_name}},
+            </div>
+            
+            <div class="message">
+                Thank you for reaching out to Desantis Realty Group! We're excited to help you with your real estate needs in Santa Cruz County.
+            </div>
+            
+            <div class="next-steps">
+                <h3>What happens next?</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Your inquiry has been received and assigned to our team</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">We'll review your requirements and prepare relevant information</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">You'll receive a personalized response within 5 minutes</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text">We'll schedule a consultation to discuss your needs</div>
+                </div>
+            </div>
+            
+            <div class="resources">
+                <h3>Helpful Resources</h3>
+                <a href="https://www.desantisrealtygroup.com/market-report" class="resource-link">📊 Santa Cruz County Market Report</a>
+                <a href="https://www.desantisrealtygroup.com/buyer-guide" class="resource-link">🏠 First Time Buyer Guide</a>
+                <a href="https://www.desantisrealtygroup.com/search" class="resource-link">🔍 Property Search</a>
+                <a href="https://www.desantisrealtygroup.com/tours" class="resource-link">🎥 Virtual Tours</a>
+                <a href="https://www.desantisrealtygroup.com/seller-guide" class="resource-link">📋 Seller's Guide</a>
+                <a href="https://www.desantisrealtygroup.com/neighborhoods" class="resource-link">📍 Neighborhood Guide</a>
+            </div>
+            
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>(831) 555-0123</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <span>info@desantisrealtygroup.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🌐</span>
+                    <span>www.desantisrealtygroup.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>Santa Cruz County, CA</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="https://www.desantisrealtygroup.com/contact" class="cta-button">Schedule a Consultation</a>
+            </div>
+            
+            <div class="message">
+                We look forward to helping you find your perfect home or sell your current property. Our team has helped over 140 families in Santa Cruz County and we're here to make your real estate journey smooth and successful.
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="social-links">
+                <a href="https://www.facebook.com/desantisrealtygroup">Facebook</a>
+                <a href="https://www.instagram.com/desantisrealtygroup">Instagram</a>
+                <a href="https://www.youtube.com/desantisrealtygroup">YouTube</a>
+                <a href="https://www.linkedin.com/company/desantisrealtygroup">LinkedIn</a>
+            </div>
+            
+            <p>
+                <strong>Desantis Realty Group</strong><br>
+                Coldwell Banker Realty<br>
+                Santa Cruz County, CA<br>
+                <a href="tel:+1831-555-0123">(831) 555-0123</a> | 
+                <a href="mailto:info@desantisrealtygroup.com">info@desantisrealtygroup.com</a>
+            </p>
+            
+            <div class="disclaimer">
+                <p>
+                    This email was sent to {{email}} because you expressed interest in our real estate services. 
+                    If you no longer wish to receive these emails, you can 
+                    <a href="{{unsubscribe_url}}" style="color: #3498db;">unsubscribe here</a>.
+                </p>
+                <p>
+                    Desantis Realty Group is licensed in California. Equal Housing Opportunity.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

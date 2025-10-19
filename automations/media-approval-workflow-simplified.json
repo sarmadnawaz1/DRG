@@ -1,0 +1,670 @@
+{
+  "name": "DRG_Marketing_MediaDraft__ApprovalGate_v01_Simplified",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1zztN9Udi0PeQss0in3FFLHn7SNG5ioO_",
+          "mode": "list",
+          "cachedResultName": "DRG_Marketing_MediaDraft__ApprovalGate_v01_Simplified",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1zztN9Udi0PeQss0in3FFLHn7SNG5ioO_"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        1328,
+        2784
+      ],
+      "id": "8f11ced7-8dee-4b0a-9e6e-b3dc2a921e76",
+      "name": "Google Drive Trigger3",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "YVP4Uw8MUpRpKjph",
+          "name": "Mine DRIVE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1792,
+        2784
+      ],
+      "id": "cf5ae895-7b55-48c9-8af4-528cacf56c76",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1d75706c-ce48-48e2-a1c8-1c2023ee6ea5",
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "=PROCESSED_",
+              "operator": {
+                "type": "string",
+                "operation": "notStartsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2128,
+        2800
+      ],
+      "id": "21350d50-24a4-49c3-bba5-d52e368d6d08",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "workspace": "1211616959276948",
+        "name": "Video Draft Review - {{ $json.name }}",
+        "notes": "**Media Review Request**\n\n**File:** {{ $json.name }}\n**Property:** Media Draft Folder\n**Uploaded:** {{ $json.createdTime }}\n**Size:** {{ $json.size }} bytes\n**Type:** {{ $json.mimeType }}\n\n**Review Checklist:**\n- [ ] Video quality and clarity\n- [ ] Branding consistency\n- [ ] Content accuracy\n- [ ] Length appropriate\n- [ ] Audio quality\n- [ ] Color correction\n- [ ] Transitions smooth\n\n**Preview Link:** [View Video]({{ $json.webViewLink }})\n\n**Instructions:**\n1. Review the video draft\n2. Mark task complete when approved\n3. Add comments if revisions needed\n4. Use custom field to set approval status",
+        "dueDate": "={{ $now.plus({hours: 24}).toISO() }}",
+        "assignee": "hunter@desantisrealtygroup.com",
+        "otherProperties": {
+          "custom_fields": {
+            "approval_status": "pending",
+            "media_type": "video_draft",
+            "property_address": "Media Draft Folder",
+            "file_id": "={{ $json.id }}",
+            "preview_url": "={{ $json.webViewLink }}"
+          }
+        }
+      },
+      "id": "19fb021f-c0d9-4a93-b22c-fd365ed4798a",
+      "name": "Create Review Task3",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [
+        2496,
+        2784
+      ],
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "DcACUugpMb8dLcnn",
+          "name": "Mine Asana AC"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C09GWMW17PS",
+          "mode": "list",
+          "cachedResultName": "sarmad-it-hub"
+        },
+        "text": "🎬 **New Video Draft Ready for Review**\n\n**Property:** Media Draft Folder\n**File:** {{ $json.name }}\n**Uploaded by:** {{ $json.owners[0].displayName }}\n**Size:** {{ Math.round($json.size / 1024 / 1024 * 100) / 100 }} MB\n\n**Preview:** [Watch Video]({{ $json.webViewLink }})\n**Asana Task:** [Review Task]({{ $json.asana_task_url }})\n\n@hunter Please review and approve this video draft. Use the buttons below to mark your decision.\n\n**Timeline:** 24 hours for review",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "🎬 *New Video Draft Ready for Review*\n\n*Property:* Media Draft Folder\n*File:* {{ $json.name }}\n*Uploaded by:* {{ $json.owners[0].displayName }}\n*Size:* {{ Math.round($json.size / 1024 / 1024 * 100) / 100 }} MB"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "✅ Approve & Mark Processed"
+                },
+                "style": "primary",
+                "action_id": "approve_video",
+                "value": "{{ $json.id }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "❌ Needs Revision"
+                },
+                "style": "danger",
+                "action_id": "reject_video",
+                "value": "{{ $json.id }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "⏸️ Hold for Later"
+                },
+                "action_id": "hold_video",
+                "value": "{{ $json.id }}"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Preview: <{{ $json.webViewLink }}|Watch Video> | Asana: <{{ $json.asana_task_url }}|Review Task> | File ID: {{ $json.id }}"
+              }
+            ]
+          }
+        ],
+        "otherOptions": {
+          "mrkdwn": true,
+          "waitForResponse": true
+        }
+      },
+      "id": "b1bf86c7-5677-499e-9213-c16a76c5fe79",
+      "name": "Slack Notification & Wait",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [
+        2816,
+        2784
+      ],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "ieSLs3LniYeFcsRp",
+          "name": "Mine Slack AC"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "approve-action-check",
+              "leftValue": "={{ $json.actions[0].action_id }}",
+              "rightValue": "approve_video",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-approval-action",
+      "name": "Check Approval Action",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [3200, 2784]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "fileId": "={{ $json.actions[0].value }}",
+        "updateFields": {
+          "name": "PROCESSED_{{ $json.actions[0].value }}"
+        }
+      },
+      "id": "mark-file-processed",
+      "name": "Mark File Processed",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [3420, 2684],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "YVP4Uw8MUpRpKjph",
+          "name": "Mine DRIVE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "workspace": "1211616959276948",
+        "taskId": "={{ $json.actions[0].value }}",
+        "updateFields": {
+          "completed": true,
+          "notes": "**Video Approved by Hunter via Slack**\n\n**Approved at:** {{ $now.format('YYYY-MM-DD HH:mm') }}\n**Approved by:** {{ $json.user.name }}\n**File marked as processed:** ✅\n\n**Next Steps:**\n- File moved to processed status\n- Ready for distribution workflow\n- Update Media Tracker"
+        }
+      },
+      "id": "update-asana-task",
+      "name": "Update Asana Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [3640, 2684],
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "DcACUugpMb8dLcnn",
+          "name": "Mine Asana AC"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C09GWMW17PS",
+          "mode": "list",
+          "cachedResultName": "sarmad-it-hub"
+        },
+        "text": "✅ **Video Approved!**\n\n**File:** {{ $json.payload.actions[0].value }}\n**Approved by:** {{ $json.user.name }}\n**Approved at:** {{ $now.format('YYYY-MM-DD HH:mm') }}\n\n**Status:** File marked as processed and ready for distribution\n**Asana Task:** Marked as complete\n\n**Next Steps:**\n- File will be picked up by distribution workflow\n- Media Tracker will be updated\n- Ready for multi-channel publishing",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "approval-confirmation",
+      "name": "Approval Confirmation",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [3860, 2684],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "ieSLs3LniYeFcsRp",
+          "name": "Mine Slack AC"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "reject-action-check",
+              "leftValue": "={{ $json.payload.actions[0].action_id }}",
+              "rightValue": "reject_video",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-rejection-action",
+      "name": "Check Rejection Action",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [3420, 2884]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "workspace": "1211616959276948",
+        "taskId": "={{ $json.actions[0].value }}",
+        "updateFields": {
+          "notes": "**Video Rejected - Needs Revision**\n\n**Rejected at:** {{ $now.format('YYYY-MM-DD HH:mm') }}\n**Rejected by:** {{ $json.user.name }}\n**Status:** Needs revision\n\n**Next Steps:**\n- File remains unprocessed for re-review\n- Editor should make requested changes\n- Re-upload revised version for review\n- File will be reprocessed by workflow"
+        }
+      },
+      "id": "update-asana-rejection",
+      "name": "Update Asana Rejection",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [3640, 2884],
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "DcACUugpMb8dLcnn",
+          "name": "Mine Asana AC"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C09GWMW17PS",
+          "mode": "list",
+          "cachedResultName": "sarmad-it-hub"
+        },
+        "text": "❌ **Video Rejected - Needs Revision**\n\n**File:** {{ $json.payload.actions[0].value }}\n**Rejected by:** {{ $json.user.name }}\n**Rejected at:** {{ $now.format('YYYY-MM-DD HH:mm') }}\n\n**Status:** File remains unprocessed for re-review\n**Asana Task:** Updated with rejection notes\n\n**Next Steps:**\n- Editor should make requested changes\n- Re-upload revised version\n- File will be reprocessed by workflow",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "rejection-confirmation",
+      "name": "Rejection Confirmation",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [3860, 2884],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "ieSLs3LniYeFcsRp",
+          "name": "Mine Slack AC"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "hold-action-check",
+              "leftValue": "={{ $json.payload.actions[0].action_id }}",
+              "rightValue": "hold_video",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-hold-action",
+      "name": "Check Hold Action",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [3420, 3084]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "workspace": "1211616959276948",
+        "taskId": "={{ $json.actions[0].value }}",
+        "updateFields": {
+          "notes": "**Video Put on Hold**\n\n**Held at:** {{ $now.format('YYYY-MM-DD HH:mm') }}\n**Held by:** {{ $json.user.name }}\n**Status:** On hold for later review\n\n**Next Steps:**\n- File remains unprocessed\n- Will be reviewed at a later time\n- No action required from editor\n- File will be reprocessed when ready"
+        }
+      },
+      "id": "update-asana-hold",
+      "name": "Update Asana Hold",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [3640, 3084],
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "DcACUugpMb8dLcnn",
+          "name": "Mine Asana AC"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C09GWMW17PS",
+          "mode": "list",
+          "cachedResultName": "sarmad-it-hub"
+        },
+        "text": "⏸️ **Video Put on Hold**\n\n**File:** {{ $json.payload.actions[0].value }}\n**Held by:** {{ $json.user.name }}\n**Held at:** {{ $now.format('YYYY-MM-DD HH:mm') }}\n\n**Status:** On hold for later review\n**Asana Task:** Updated with hold status\n\n**Next Steps:**\n- File remains unprocessed\n- Will be reviewed at a later time\n- No action required from editor",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "hold-confirmation",
+      "name": "Hold Confirmation",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [3860, 3084],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "ieSLs3LniYeFcsRp",
+          "name": "Mine Slack AC"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Drive Trigger3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create Review Task3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Review Task3": {
+      "main": [
+        [
+          {
+            "node": "Slack Notification3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Notification & Wait": {
+      "main": [
+        [
+          {
+            "node": "Check Approval Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Approval Action": {
+      "main": [
+        [
+          {
+            "node": "Mark File Processed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Rejection Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark File Processed": {
+      "main": [
+        [
+          {
+            "node": "Update Asana Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Asana Task": {
+      "main": [
+        [
+          {
+            "node": "Approval Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Rejection Action": {
+      "main": [
+        [
+          {
+            "node": "Update Asana Rejection",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Hold Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Asana Rejection": {
+      "main": [
+        [
+          {
+            "node": "Rejection Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejection Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Hold Action": {
+      "main": [
+        [
+          {
+            "node": "Update Asana Hold",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Asana Hold": {
+      "main": [
+        [
+          {
+            "node": "Hold Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hold Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fda76b4f-790f-4345-be00-39686d7f99d5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3ed42cf2446bf6f6fc0ca1c34ec13ef7cd78f6b989910f81e7f8e838c86bed8a"
+  },
+  "id": "AumX6NkZcoY1H7UC",
+  "tags": [
+    {
+      "name": "DRG Media",
+      "id": "cbPx4jl90HlXbf8U",
+      "createdAt": "2025-10-18T10:18:31.252Z",
+      "updatedAt": "2025-10-18T10:18:31.252Z"
+    }
+  ]
+}

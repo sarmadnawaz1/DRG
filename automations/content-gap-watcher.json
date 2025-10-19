@@ -1,0 +1,409 @@
+{
+  "name": "DRG_Marketing_DailySchedule__ContentGapWatcher_v01",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "range": "A:Z",
+        "sheetId": "content-calendar-sheet-id"
+      },
+      "id": "get-content-calendar",
+      "name": "Get Content Calendar",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 200],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "range": "A:Z",
+        "sheetId": "blog-seo-calendar-sheet-id"
+      },
+      "id": "get-blog-seo-calendar",
+      "name": "Get Blog SEO Calendar",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "gap-check",
+              "leftValue": "={{ $json.scheduled_posts_count }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-content-gaps",
+      "name": "Check Content Gaps",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 250]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "range": "A:Z",
+        "sheetId": "content-ideas-sheet-id"
+      },
+      "id": "get-content-ideas",
+      "name": "Get Content Ideas",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [900, 200],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "channel": "weekly-content",
+        "text": "⚠️ **Content Gap Alert!**\n\n**Date:** {{ $now.format('YYYY-MM-DD') }}\n**Next 48 Hours:** {{ $json.scheduled_posts_count }} posts scheduled\n**Gap Detected:** {{ $json.gap_duration }} hours\n\n**📝 Suggested Content Ideas:**\n{{ $json.suggested_ideas }}\n\n**🎯 Recommended Actions:**\n• Create and schedule missing content\n• Use suggested ideas from Blog & SEO Calendar\n• Consider repurposing existing content\n• Plan ahead for next week\n\n**📊 Content Calendar:** [View Calendar]({{ $json.calendar_url }})\n**📋 Blog & SEO Calendar:** [View Ideas]({{ $json.blog_calendar_url }})\n\n@hunter @mehedi Please address this content gap to maintain our publishing schedule!",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "⚠️ *Content Gap Alert!*\n\n*Date:* {{ $now.format('YYYY-MM-DD') }}\n*Next 48 Hours:* {{ $json.scheduled_posts_count }} posts scheduled\n*Gap Detected:* {{ $json.gap_duration }} hours"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*📝 Suggested Content Ideas:*\n{{ $json.suggested_ideas }}"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*🎯 Recommended Actions:*\n• Create and schedule missing content\n• Use suggested ideas from Blog & SEO Calendar\n• Consider repurposing existing content\n• Plan ahead for next week"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📊 View Calendar"
+                },
+                "url": "{{ $json.calendar_url }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📋 View Ideas"
+                },
+                "url": "{{ $json.blog_calendar_url }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "✅ Mark Resolved"
+                },
+                "action_id": "mark_gap_resolved",
+                "value": "{{ $now.format('YYYY-MM-DD') }}"
+              }
+            ]
+          }
+        ],
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "slack-gap-alert",
+      "name": "Slack Gap Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [1120, 200],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "slack-credentials",
+          "name": "DRG Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Content Gap Alert - {{ $now.format('YYYY-MM-DD') }}",
+        "notes": "**Content Gap Alert Task**\n\n**Date:** {{ $now.format('YYYY-MM-DD') }}\n**Gap Detected:** {{ $json.gap_duration }} hours\n**Scheduled Posts:** {{ $json.scheduled_posts_count }}\n\n**Suggested Content Ideas:**\n{{ $json.suggested_ideas }}\n\n**Action Required:**\n- [ ] Review content calendar\n- [ ] Create missing content\n- [ ] Schedule posts for next 48 hours\n- [ ] Update content calendar\n- [ ] Plan ahead for next week\n\n**Resources:**\n• Content Calendar: {{ $json.calendar_url }}\n• Blog & SEO Calendar: {{ $json.blog_calendar_url }}\n• Content Ideas: {{ $json.content_ideas_url }}\n\n**Notes:**\nMaintain consistent publishing schedule to keep audience engaged and improve SEO performance.",
+        "dueDate": "={{ $now.plus({hours: 4}).toISO() }}",
+        "assignee": "hunter@desantisrealtygroup.com"
+      },
+      "id": "create-gap-task",
+      "name": "Create Gap Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1340, 200],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "sheetId": "content-gap-tracking-sheet-id",
+        "range": "A:Z",
+        "values": [
+          [
+            "={{ $now.format('YYYY-MM-DD HH:mm:ss') }}",
+            "Content Gap Detected",
+            "={{ $json.scheduled_posts_count }}",
+            "={{ $json.gap_duration }}",
+            "{{ $json.suggested_ideas }}",
+            "Open",
+            "Hunter"
+          ]
+        ]
+      },
+      "id": "log-gap-alert",
+      "name": "Log Gap Alert",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1560, 200],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "channel": "weekly-content",
+        "text": "✅ **Content Schedule Healthy**\n\n**Date:** {{ $now.format('YYYY-MM-DD') }}\n**Next 48 Hours:** {{ $json.scheduled_posts_count }} posts scheduled\n**Status:** No gaps detected\n\n**📊 Content Calendar:** [View Calendar]({{ $json.calendar_url }})\n\nGreat job maintaining our content schedule! 🎉",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "✅ *Content Schedule Healthy*\n\n*Date:* {{ $now.format('YYYY-MM-DD') }}\n*Next 48 Hours:* {{ $json.scheduled_posts_count }} posts scheduled\n*Status:* No gaps detected"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📊 View Calendar"
+                },
+                "url": "{{ $json.calendar_url }}"
+              }
+            ]
+          }
+        ],
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "slack-healthy-status",
+      "name": "Slack Healthy Status",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [900, 400],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "slack-credentials",
+          "name": "DRG Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": true, \"message\": \"Content gap check completed\", \"check_date\": $now.format('YYYY-MM-DD'), \"scheduled_posts\": $json.scheduled_posts_count, \"gap_detected\": $json.gap_detected, \"gap_duration\": $json.gap_duration } }}"
+      },
+      "id": "success-response",
+      "name": "Success Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1780, 250]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Content Calendar",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Blog SEO Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Content Calendar": {
+      "main": [
+        [
+          {
+            "node": "Check Content Gaps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Blog SEO Calendar": {
+      "main": [
+        [
+          {
+            "node": "Check Content Gaps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Content Gaps": {
+      "main": [
+        [
+          {
+            "node": "Get Content Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack Healthy Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Content Ideas": {
+      "main": [
+        [
+          {
+            "node": "Slack Gap Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Gap Alert": {
+      "main": [
+        [
+          {
+            "node": "Create Gap Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Gap Task": {
+      "main": [
+        [
+          {
+            "node": "Log Gap Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Gap Alert": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Healthy Status": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2024-01-15T00:00:00.000Z",
+      "updatedAt": "2024-01-15T00:00:00.000Z",
+      "id": "drg-content",
+      "name": "DRG Content"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-15T00:00:00.000Z",
+  "versionId": "1"
+}

@@ -1,0 +1,484 @@
+{
+  "name": "DRG_Operations_PriceChanged__UpdateAssets_v01",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "price-change",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "price-change-webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "price-change-check",
+              "leftValue": "={{ $json.old_price }}",
+              "rightValue": "={{ $json.new_price }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "price-valid-check",
+              "leftValue": "={{ $json.new_price }}",
+              "rightValue": "0",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "validate-price-change",
+      "name": "Validate Price Change",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dealId": "={{ $json.deal_id }}"
+      },
+      "id": "get-deal-details",
+      "name": "Get Deal Details",
+      "type": "n8n-nodes-base.pipedrive",
+      "typeVersion": 1,
+      "position": [680, 200],
+      "credentials": {
+        "pipedriveApi": {
+          "id": "pipedrive-credentials",
+          "name": "DRG Pipedrive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "fileId": "={{ $json.drive_folder_id }}"
+      },
+      "id": "get-folder-details",
+      "name": "Get Folder Details",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [900, 200],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "google-drive-credentials",
+          "name": "DRG Google Drive API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "channel": "automation-alerts",
+        "text": "💰 **Price Change Alert!**\n\n**Property:** {{ $json.title }}\n**Address:** {{ $json.address }}\n**Old Price:** ${{ $json.old_price }}\n**New Price:** ${{ $json.new_price }}\n**Change:** {{ $json.price_change_percentage }}% ({{ $json.price_change_direction }})\n**Change Amount:** ${{ $json.price_change_amount }}\n\n**📊 Impact Analysis:**\n• Market Position: {{ $json.market_position }}\n• Days on Market: {{ $json.days_on_market }}\n• Last Price Change: {{ $json.last_price_change_date }}\n\n**🎯 Assets That Need Updating:**\n• Google Ads campaigns\n• Social media posts\n• MLS listing\n• Marketing materials\n• Website listings\n\n**📋 Recommended Actions:**\n• Update Google Ads with new price\n• Refresh social media content\n• Update MLS listing\n• Notify marketing team\n• Update website listings\n\n**🔗 Quick Links:**\n• [Pipedrive Deal]({{ $json.pipedrive_deal_url }})\n• [Drive Folder]({{ $json.drive_folder_url }})\n• [MLS Listing]({{ $json.mls_listing_url }})",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "💰 *Price Change Alert!*\n\n*Property:* {{ $json.title }}\n*Address:* {{ $json.address }}\n*Old Price:* ${{ $json.old_price }}\n*New Price:* ${{ $json.new_price }}\n*Change:* {{ $json.price_change_percentage }}% ({{ $json.price_change_direction }})"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Change Amount:*\n${{ $json.price_change_amount }}"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Market Position:*\n{{ $json.market_position }}"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Days on Market:*\n{{ $json.days_on_market }}"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Last Change:*\n{{ $json.last_price_change_date }}"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*🎯 Assets That Need Updating:*\n• Google Ads campaigns\n• Social media posts\n• MLS listing\n• Marketing materials\n• Website listings"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "✅ Update Assets"
+                },
+                "style": "primary",
+                "action_id": "update_assets",
+                "value": "{{ $json.deal_id }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📊 View Deal"
+                },
+                "url": "{{ $json.pipedrive_deal_url }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "📁 Open Folder"
+                },
+                "url": "{{ $json.drive_folder_url }}"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "🏠 MLS Listing"
+                },
+                "url": "{{ $json.mls_listing_url }}"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Price change detected at {{ $now.format('YYYY-MM-DD HH:mm') }} | Deal ID: {{ $json.deal_id }}"
+              }
+            ]
+          }
+        ],
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "slack-price-alert",
+      "name": "Slack Price Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [1120, 200],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "slack-credentials",
+          "name": "DRG Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Update Marketing Assets - {{ $json.title }}",
+        "notes": "**Price Change Asset Update Task**\n\n**Property:** {{ $json.title }}\n**Address:** {{ $json.address }}\n**Old Price:** ${{ $json.old_price }}\n**New Price:** ${{ $json.new_price }}\n**Change:** {{ $json.price_change_percentage }}% ({{ $json.price_change_direction }})\n**Change Amount:** ${{ $json.price_change_amount }}\n\n**Assets to Update:**\n- [ ] Google Ads campaigns\n- [ ] Social media posts (Instagram, Facebook)\n- [ ] MLS listing\n- [ ] Marketing materials\n- [ ] Website listings\n- [ ] Email campaigns\n- [ ] Print materials\n\n**Priority:** High\n**Due Date:** {{ $now.plus({hours: 4}).format('YYYY-MM-DD HH:mm') }}\n\n**Notes:**\nPrice change detected at {{ $now.format('YYYY-MM-DD HH:mm') }}. All marketing assets need to be updated to reflect the new price.",
+        "dueDate": "={{ $now.plus({hours: 4}).toISO() }}",
+        "assignee": "hunter@desantisrealtygroup.com"
+      },
+      "id": "create-asset-update-task",
+      "name": "Create Asset Update Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1340, 200],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Update Google Ads - {{ $json.title }}",
+        "notes": "**Google Ads Price Update Task**\n\n**Property:** {{ $json.title }}\n**Address:** {{ $json.address }}\n**Old Price:** ${{ $json.old_price }}\n**New Price:** ${{ $json.new_price }}\n**Change:** {{ $json.price_change_percentage }}% ({{ $json.price_change_direction }})\n\n**Actions Required:**\n- [ ] Update ad copy with new price\n- [ ] Update landing page pricing\n- [ ] Review keyword performance\n- [ ] Adjust bid strategies if needed\n- [ ] Update ad extensions\n- [ ] Test ad performance\n\n**Priority:** High\n**Due Date:** {{ $now.plus({hours: 2}).format('YYYY-MM-DD HH:mm') }}\n\n**Notes:**\nPrice change detected at {{ $now.format('YYYY-MM-DD HH:mm') }}. Google Ads campaigns need immediate update to reflect new pricing.",
+        "dueDate": "={{ $now.plus({hours: 2}).toISO() }}",
+        "assignee": "suraj@desantisrealtygroup.com"
+      },
+      "id": "create-google-ads-task",
+      "name": "Create Google Ads Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1340, 300],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Update Social Media - {{ $json.title }}",
+        "notes": "**Social Media Price Update Task**\n\n**Property:** {{ $json.title }}\n**Address:** {{ $json.address }}\n**Old Price:** ${{ $json.old_price }}\n**New Price:** ${{ $json.new_price }}\n**Change:** {{ $json.price_change_percentage }}% ({{ $json.price_change_direction }})\n\n**Actions Required:**\n- [ ] Update Instagram posts with new price\n- [ ] Update Facebook posts with new price\n- [ ] Update YouTube video descriptions\n- [ ] Update Google My Business posts\n- [ ] Create new price announcement post\n- [ ] Update social media bios if needed\n\n**Priority:** High\n**Due Date:** {{ $now.plus({hours: 3}).format('YYYY-MM-DD HH:mm') }}\n\n**Notes:**\nPrice change detected at {{ $now.format('YYYY-MM-DD HH:mm') }}. Social media content needs to be updated to reflect new pricing.",
+        "dueDate": "={{ $now.plus({hours: 3}).toISO() }}",
+        "assignee": "hunter@desantisrealtygroup.com"
+      },
+      "id": "create-social-media-task",
+      "name": "Create Social Media Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1340, 400],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "name": "Update MLS Listing - {{ $json.title }}",
+        "notes": "**MLS Listing Price Update Task**\n\n**Property:** {{ $json.title }}\n**Address:** {{ $json.address }}\n**Old Price:** ${{ $json.old_price }}\n**New Price:** ${{ $json.new_price }}\n**Change:** {{ $json.price_change_percentage }}% ({{ $json.price_change_direction }})\n\n**Actions Required:**\n- [ ] Update MLS listing price\n- [ ] Update listing description if needed\n- [ ] Update photos if needed\n- [ ] Update virtual tour if needed\n- [ ] Notify other agents\n- [ ] Update showing instructions\n\n**Priority:** High\n**Due Date:** {{ $now.plus({hours: 1}).format('YYYY-MM-DD HH:mm') }}\n\n**Notes:**\nPrice change detected at {{ $now.format('YYYY-MM-DD HH:mm') }}. MLS listing needs immediate update to reflect new pricing.",
+        "dueDate": "={{ $now.plus({hours: 1}).toISO() }}",
+        "assignee": "lucio@desantisrealtygroup.com"
+      },
+      "id": "create-mls-task",
+      "name": "Create MLS Task",
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [1340, 500],
+      "credentials": {
+        "asanaApi": {
+          "id": "asana-credentials",
+          "name": "DRG Asana API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "sheetId": "price-change-tracking-sheet-id",
+        "range": "A:Z",
+        "values": [
+          [
+            "={{ $now.format('YYYY-MM-DD HH:mm:ss') }}",
+            "{{ $json.deal_id }}",
+            "{{ $json.title }}",
+            "{{ $json.address }}",
+            "{{ $json.old_price }}",
+            "{{ $json.new_price }}",
+            "{{ $json.price_change_percentage }}",
+            "{{ $json.price_change_direction }}",
+            "{{ $json.price_change_amount }}",
+            "{{ $json.market_position }}",
+            "{{ $json.days_on_market }}",
+            "Open",
+            "Hunter"
+          ]
+        ]
+      },
+      "id": "log-price-change",
+      "name": "Log Price Change",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1560, 200],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "DRG Google Sheets API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": true, \"message\": \"Price change alert sent successfully\", \"deal_id\": $json.deal_id, \"property_address\": $json.address, \"old_price\": $json.old_price, \"new_price\": $json.new_price, \"price_change_percentage\": $json.price_change_percentage, \"price_change_direction\": $json.price_change_direction, \"tasks_created\": 4 } }}"
+      },
+      "id": "success-response",
+      "name": "Success Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1780, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": false, \"message\": \"No valid price change detected\", \"deal_id\": $json.deal_id, \"old_price\": $json.old_price, \"new_price\": $json.new_price } }}"
+      },
+      "id": "skip-response",
+      "name": "Skip Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [680, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate Price Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Price Change": {
+      "main": [
+        [
+          {
+            "node": "Get Deal Details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skip Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Deal Details": {
+      "main": [
+        [
+          {
+            "node": "Get Folder Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Folder Details": {
+      "main": [
+        [
+          {
+            "node": "Slack Price Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Price Alert": {
+      "main": [
+        [
+          {
+            "node": "Create Asset Update Task",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Google Ads Task",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Social Media Task",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create MLS Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Asset Update Task": {
+      "main": [
+        [
+          {
+            "node": "Log Price Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Google Ads Task": {
+      "main": [
+        [
+          {
+            "node": "Log Price Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Social Media Task": {
+      "main": [
+        [
+          {
+            "node": "Log Price Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create MLS Task": {
+      "main": [
+        [
+          {
+            "node": "Log Price Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Price Change": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2024-01-15T00:00:00.000Z",
+      "updatedAt": "2024-01-15T00:00:00.000Z",
+      "id": "drg-operations",
+      "name": "DRG Operations"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-15T00:00:00.000Z",
+  "versionId": "1"
+}
+

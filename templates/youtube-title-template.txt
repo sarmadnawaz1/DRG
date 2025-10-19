@@ -1,0 +1,178 @@
+# YouTube Title Templates
+
+## Property Tour Videos
+
+### Main Tour Videos
+- "🏡 [Address] - [Price] | [Bedrooms]bd/[Bathrooms]ba | Santa Cruz County Real Estate"
+- "Virtual Tour: [Address] - [Price] | [Square Footage] sqft | DRG Real Estate"
+- "Inside [Address]: [Price] | [Key Features] | Santa Cruz Real Estate Tour"
+- "[Address] - [Price] | [Bedrooms]bd/[Bathrooms]ba | [Neighborhood] | DRG"
+- "Property Tour: [Address] - [Price] | [Square Footage] sqft | Santa Cruz County"
+
+### YouTube Shorts
+- "[Address] - [Price] | Quick Tour | DRG Real Estate"
+- "[Address] - [Price] | [Bedrooms]bd/[Bathrooms]ba | Santa Cruz County"
+- "🏡 [Address] - [Price] | [Key Feature] | DRG Real Estate"
+- "[Address] - [Price] | [Neighborhood] | Santa Cruz Real Estate"
+- "Quick Tour: [Address] - [Price] | DRG Real Estate"
+
+### Market Update Videos
+- "Santa Cruz Real Estate Market Update | [Month] [Year] | DRG Insights"
+- "Santa Cruz County Market Report | [Quarter] [Year] | Price Trends & Analysis"
+- "Real Estate Market Update: Santa Cruz vs Silicon Valley | [Date]"
+- "Santa Cruz Real Estate Trends | [Month] [Year] | DRG Market Analysis"
+- "Santa Cruz County Real Estate | [Month] [Year] | Market Update"
+
+### Educational Content
+- "First Time Home Buyer Guide | Santa Cruz County | DRG Real Estate"
+- "Selling Your Home in Santa Cruz | [Season] Market Tips | DRG"
+- "Real Estate Investment Opportunities | Santa Cruz County | DRG"
+- "Santa Cruz Real Estate: [Topic] | DRG Expert Tips"
+- "Home Buying Process | Santa Cruz County | DRG Real Estate Guide"
+
+## Title Optimization Guidelines
+
+### Character Limits
+- **Main Videos**: 60-70 characters (optimal for search)
+- **Shorts**: 50-60 characters (mobile-friendly)
+- **Maximum**: 100 characters (YouTube limit)
+
+### SEO Keywords
+- Include location: "Santa Cruz", "Santa Cruz County"
+- Include property type: "Real Estate", "Property", "Home"
+- Include price range: "$[Price]", "Under $[Price]"
+- Include features: "[Bedrooms]bd", "[Bathrooms]ba", "[Sqft] sqft"
+
+### Branding Elements
+- Use DRG branding: "DRG Real Estate", "Desantis Realty Group"
+- Include emojis: 🏡, 💰, 📍, 🛏️, 🛁
+- Use consistent formatting: "|" separators
+
+### A/B Testing Variations
+- Test with/without emojis
+- Test different price formats
+- Test location variations
+- Test feature emphasis
+
+## Template Variables
+
+### Property Variables
+- [Address] - Full property address
+- [Price] - Formatted price (e.g., "$1,500,000")
+- [Bedrooms] - Number of bedrooms
+- [Bathrooms] - Number of bathrooms
+- [Sqft] - Square footage with commas
+- [Neighborhood] - Specific neighborhood name
+- [Key Features] - Main property features
+- [Key Feature] - Single standout feature
+
+### Location Variables
+- [City] - Santa Cruz, Los Gatos, Saratoga, San Jose
+- [County] - Santa Cruz County
+- [Area] - Central Coast, Silicon Valley
+- [Zip Code] - Property zip code
+
+### Market Variables
+- [Month] - Current month
+- [Year] - Current year
+- [Quarter] - Q1, Q2, Q3, Q4
+- [Date] - Specific date
+- [Season] - Spring, Summer, Fall, Winter
+
+### Content Variables
+- [Topic] - Specific content topic
+- [Type] - Tour, Update, Guide, Tips
+- [Format] - Virtual, In-Person, Quick, Detailed
+
+## Title Examples by Property Type
+
+### Single Family Homes
+- "🏡 123 Main Street - $1,500,000 | 4bd/3ba | Santa Cruz County Real Estate"
+- "Virtual Tour: 456 Oak Avenue - $2,200,000 | 3,200 sqft | DRG Real Estate"
+- "Inside 789 Pine Street - $1,800,000 | Ocean Views | Santa Cruz Real Estate"
+
+### Condos/Townhomes
+- "🏢 321 Beach Drive #2A - $850,000 | 2bd/2ba | Santa Cruz Condo"
+- "Condo Tour: 654 Harbor View - $950,000 | 1,500 sqft | DRG Real Estate"
+- "123 Downtown Loft - $750,000 | 2bd/2ba | Santa Cruz County"
+
+### Luxury Properties
+- "🏰 987 Hilltop Estate - $4,500,000 | 6bd/7ba | Santa Cruz Luxury"
+- "Luxury Home: 555 Oceanfront - $3,200,000 | 4,500 sqft | DRG Real Estate"
+- "Estate Tour: 777 Mountain View - $5,000,000 | 8bd/10ba | Santa Cruz County"
+
+### Investment Properties
+- "💰 111 Rental Property - $650,000 | 3bd/2ba | Santa Cruz Investment"
+- "Investment Opportunity: 222 Duplex - $800,000 | 4bd/4ba | DRG Real Estate"
+- "Rental Property: 333 Multi-Unit - $1,200,000 | 6bd/6ba | Santa Cruz County"
+
+## Seasonal Variations
+
+### Spring (March-May)
+- "Spring Market: [Address] - [Price] | [Features] | Santa Cruz Real Estate"
+- "[Address] - [Price] | Spring Listing | DRG Real Estate"
+- "Santa Cruz Spring Market | [Address] - [Price] | DRG Insights"
+
+### Summer (June-August)
+- "Summer Listing: [Address] - [Price] | [Features] | Santa Cruz Real Estate"
+- "[Address] - [Price] | Summer Market | DRG Real Estate"
+- "Santa Cruz Summer Real Estate | [Address] - [Price] | DRG"
+
+### Fall (September-November)
+- "Fall Market: [Address] - [Price] | [Features] | Santa Cruz Real Estate"
+- "[Address] - [Price] | Fall Listing | DRG Real Estate"
+- "Santa Cruz Fall Real Estate | [Address] - [Price] | DRG Insights"
+
+### Winter (December-February)
+- "Winter Market: [Address] - [Price] | [Features] | Santa Cruz Real Estate"
+- "[Address] - [Price] | Winter Listing | DRG Real Estate"
+- "Santa Cruz Winter Real Estate | [Address] - [Price] | DRG"
+
+## Competitive Analysis
+
+### Local Competitors
+- Monitor competitor titles
+- Identify successful patterns
+- Differentiate DRG branding
+- Maintain unique positioning
+
+### Market Trends
+- Track trending keywords
+- Adapt to market changes
+- Seasonal adjustments
+- Price range variations
+
+## Performance Tracking
+
+### Metrics to Monitor
+- Click-through rates (CTR)
+- View duration
+- Engagement rates
+- Search rankings
+- Conversion rates
+
+### Optimization Strategy
+- Test different title formats
+- Monitor performance metrics
+- Adjust based on results
+- Continuously improve
+
+## Compliance & Best Practices
+
+### Fair Housing
+- Avoid discriminatory language
+- Focus on property features
+- Use inclusive descriptions
+- Follow fair housing guidelines
+
+### Truth in Advertising
+- Accurate property information
+- Honest descriptions
+- Clear pricing
+- Transparent disclosures
+
+### Brand Consistency
+- Maintain DRG voice
+- Consistent formatting
+- Professional tone
+- Quality standards
